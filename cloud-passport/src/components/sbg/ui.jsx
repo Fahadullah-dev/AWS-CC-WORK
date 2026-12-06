@@ -1,12 +1,7 @@
-import { tileSrc, TILE_COLORS, ICONS } from '../../data/site'
+import { tileSrc } from '../../data/site'
 
-export function Label({ num, children }) {
-  return (
-    <span className="sbg-label">
-      {num && <b>{num} //</b>}
-      {children}
-    </span>
-  )
+export function Label({ children }) {
+  return <span className="sbg-label">{children}</span>
 }
 
 export function Tile({ icon, color, size = 56, className = '' }) {
@@ -23,15 +18,4 @@ export function Checker({ size = 56 }) {
 
 export function Arrow() {
   return <span className="sbg-arrow" aria-hidden="true">→</span>
-}
-
-// A row of brand tiles used as a divider above the footer.
-export function TileStrip() {
-  const items = []
-  for (let i = 0; i < 12; i++) {
-    items.push(i % 4 === 0
-      ? <Checker key={i} size={64} />
-      : <Tile key={i} icon={ICONS[(i * 5) % ICONS.length]} color={TILE_COLORS[i % TILE_COLORS.length]} size={64} />)
-  }
-  return <div className="sbg-strip" aria-hidden="true">{items}</div>
 }

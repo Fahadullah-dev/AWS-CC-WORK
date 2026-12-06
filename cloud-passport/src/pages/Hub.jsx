@@ -44,7 +44,7 @@ export default function Hub() {
       <section className="sbg-hero sbg-hero--page sbg-gridbg">
         <div className="sbg-wrap">
           <div className="sbg-hero__copy">
-            <Label>Learning Hub / Structured learning</Label>
+            <Label>Learning Hub · Structured learning</Label>
             <h1 className="sbg-h1">From zero<br /><span className="sbg-accent">to certified.</span></h1>
             <p className="sbg-lead">Not sure where to start with AWS? The Learning Hub takes you step by step, from your first cloud concepts to your first certification.</p>
             <div className="sbg-btns">
@@ -61,18 +61,18 @@ export default function Hub() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="01">The basics</Label>
+              <Label>The basics</Label>
               <h2 className="sbg-h2">What is cloud<br />computing?</h2>
             </div>
             <p className="sbg-lead">Using someone else's computers over the internet. Instead of buying servers, you rent compute, storage and databases and pay only for what you use.</p>
           </div>
           <div className="sbg-grid sbg-grid--2">
             <div className="sbg-card sbg-reveal">
-              <span className="sbg-card__num">/ the old way</span>
+              <span className="sbg-card__num">The old way</span>
               <h3 className="sbg-h3">Buy hardware, wait months, pay for idle machines.</h3>
             </div>
             <div className="sbg-card sbg-reveal">
-              <span className="sbg-card__num" style={{ color: 'var(--orange)' }}>/ the cloud way</span>
+              <span className="sbg-card__num" style={{ color: 'var(--orange)' }}>The cloud way</span>
               <h3 className="sbg-h3">Spin up what you need, pay per second and scale worldwide in minutes.</h3>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function Hub() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="02">What is AWS?</Label>
+              <Label>What is AWS?</Label>
               <h2 className="sbg-h2">200+ building blocks.</h2>
             </div>
             <p className="sbg-lead">Amazon Web Services is the most widely used cloud platform, with fully featured services from data centres around the world.</p>
@@ -100,7 +100,7 @@ export default function Hub() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="03">What you can learn</Label>
+              <Label>What you can learn</Label>
               <h2 className="sbg-h2">The core pillars.</h2>
             </div>
             <p className="sbg-lead">The areas we explore in our workshops. Each links to the AWS docs.</p>
@@ -122,7 +122,7 @@ export default function Hub() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="04">Roadmap</Label>
+              <Label>Roadmap</Label>
               <h2 className="sbg-h2">Stack your<br />certifications.</h2>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function Hub() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="05">Certifications</Label>
+              <Label>Certifications</Label>
               <h2 className="sbg-h2">Levels and costs.</h2>
             </div>
             <p className="sbg-lead">Exams are taken through Pearson VUE, online with a webcam or at a test centre. Scores run from 100 to 1000 and most exams need 700 to pass. Free AWS Skill Builder courses also earn you shareable training badges.</p>
@@ -169,7 +169,7 @@ export default function Hub() {
       <section className="sbg-band">
         <div className="sbg-wrap">
           <div className="sbg-band__copy">
-            <span className="sbg-label"><b>06 //</b> Learn together</span>
+            <span className="sbg-label">Learn together</span>
             <h2 className="sbg-h2">Study with<br />other builders.</h2>
             <p style={{ maxWidth: 480 }}>Our workshops follow this roadmap. Come build alongside people working towards the same goal.</p>
             <div className="sbg-btns">

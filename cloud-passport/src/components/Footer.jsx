@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom'
 import { LINKS, NAME } from '../data/site'
-import { TileStrip } from './sbg/ui'
 
 export default function Footer() {
   return (
     <footer className="sbg-footer">
-      <TileStrip />
       <div className="sbg-wrap">
+        <div className="sbg-footer__big">
+          <h2 className="sbg-h2">Let's build something<br />together.</h2>
+          <a href={LINKS.whatsapp} target="_blank" rel="noreferrer" className="sbg-btn">Join our WhatsApp ↗</a>
+        </div>
         <div className="sbg-footer__brand">
           <img src="/brand/sbg-banner-dark.png" alt="AWS Student Builder Groups, Murdoch University Dubai Campus" />
           <p className="sbg-muted sbg-small" style={{ maxWidth: 380 }}>
@@ -14,7 +16,7 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h4>Explore</h4>
+          <h4>Pages</h4>
           <ul>
             <li><Link to="/home">Home</Link></li>
             <li><Link to="/events">Past events</Link></li>
@@ -24,7 +26,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h4>Connect</h4>
+          <h4>Say hi</h4>
           <ul>
             <li><a href={LINKS.meetup} target="_blank" rel="noreferrer">Meetup ↗</a></li>
             <li><a href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram ↗</a></li>

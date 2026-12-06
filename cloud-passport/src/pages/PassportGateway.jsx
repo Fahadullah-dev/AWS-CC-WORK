@@ -17,7 +17,7 @@ export default function PassportGateway() {
       <section className="sbg-hero sbg-hero--page sbg-gridbg">
         <div className="sbg-wrap">
           <div className="sbg-hero__copy">
-            <Label>Builder Passport / Membership</Label>
+            <Label>Builder Passport · Membership</Label>
             <h1 className="sbg-h1">Claim your<br /><span className="sbg-accent">Builder Passport.</span></h1>
             <p className="sbg-lead">
               Your official ID for the AWS Student Builder Group. Track your progress, earn XP at events, unlock badges and level up your cloud skills as you build.
@@ -60,7 +60,7 @@ export default function PassportGateway() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="01">How it works</Label>
+              <Label>How it works</Label>
               <h2 className="sbg-h2">Not a mailing list.<br />A game.</h2>
             </div>
             <p className="sbg-lead">Take part, learn and prove your skills. Every event adds another block to your passport.</p>
@@ -69,7 +69,7 @@ export default function PassportGateway() {
             {STEPS.map((s) => (
               <article key={s.num} className="sbg-card sbg-reveal">
                 <div className="sbg-card__top">
-                  <span className="sbg-card__num">/{s.num}</span>
+                  <span className="sbg-card__num">{s.num}</span>
                   <Tile icon={s.icon} color={s.color} size={56} />
                 </div>
                 <h3 className="sbg-h3" style={{ marginTop: 40 }}>{s.title}</h3>
@@ -83,7 +83,7 @@ export default function PassportGateway() {
       <section className="sbg-band">
         <div className="sbg-wrap">
           <div className="sbg-band__copy">
-            <span className="sbg-label"><b>02 //</b> Start now</span>
+            <span className="sbg-label">Start now</span>
             <h2 className="sbg-h2">Ready to begin?</h2>
             <p style={{ maxWidth: 480 }}>Creating a passport takes 30 seconds. All you need is your university email.</p>
             <div className="sbg-btns">

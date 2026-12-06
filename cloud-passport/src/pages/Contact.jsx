@@ -27,7 +27,7 @@ export default function Contact() {
       <section className="sbg-hero sbg-hero--page sbg-gridbg">
         <div className="sbg-wrap">
           <div className="sbg-hero__copy">
-            <Label>Contact / Say hello</Label>
+            <Label>Contact · Say hello</Label>
             <h1 className="sbg-h1">Got a question?<br /><span className="sbg-accent">Ping us.</span></h1>
             <p className="sbg-lead">Questions about AWS, partnering on an event, or just need a hand? We usually reply within 48 hours.</p>
             <div className="sbg-btns">
@@ -45,7 +45,7 @@ export default function Contact() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="01">Channels</Label>
+              <Label>Channels</Label>
               <h2 className="sbg-h2">Find us online.</h2>
             </div>
           </div>
@@ -65,7 +65,7 @@ export default function Contact() {
         <div className="sbg-wrap">
           <div className="sbg-split">
             <div className="sbg-reveal" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-              <Label num="02">Base station</Label>
+              <Label>Base station</Label>
               <h2 className="sbg-h2">Where to<br />find us.</h2>
             </div>
             <ul className="sbg-list sbg-reveal">

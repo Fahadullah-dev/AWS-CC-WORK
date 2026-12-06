@@ -12,7 +12,7 @@ export default function Events() {
       <section className="sbg-hero sbg-hero--page sbg-gridbg">
         <div className="sbg-wrap">
           <div className="sbg-hero__copy">
-            <Label>Events / Workshops / Community</Label>
+            <Label>Events · Workshops · Community</Label>
             <h1 className="sbg-h1">Event log.<br /><span className="sbg-accent">Built one session<br />at a time.</span></h1>
             <p className="sbg-lead">
               Every event we've run so far: {PAST_EVENTS.length} sessions and {total} attendees. Upcoming events are posted on Meetup, so RSVP there to grab a spot.
@@ -31,7 +31,7 @@ export default function Events() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="01">Past events</Label>
+              <Label>Past events</Label>
               <h2 className="sbg-h2">What we've done.</h2>
             </div>
             <p className="sbg-lead">Newest first. Cancelled sessions aren't listed.</p>
@@ -79,7 +79,7 @@ export default function Events() {
       <section className="sbg-band">
         <div className="sbg-wrap">
           <div className="sbg-band__copy">
-            <span className="sbg-label"><b>02 //</b> What's next</span>
+            <span className="sbg-label">What's next</span>
             <h2 className="sbg-h2">Don't miss the<br />next one.</h2>
             <p style={{ maxWidth: 480 }}>All upcoming events, dates and RSVPs live on our Meetup page. Join the WhatsApp group to hear about them first.</p>
             <div className="sbg-btns">

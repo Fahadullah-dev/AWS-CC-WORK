@@ -16,7 +16,7 @@ export default function BlockStack({
   maxSize = 76,
   perRow = 7,
   craneEvery = 1700,
-  hint = 'grab a block / drop it',
+  hint = 'Psst, you can drag the blocks',
   icons = ICONS,
   colors = TILE_COLORS,
   checkerEvery = 6,

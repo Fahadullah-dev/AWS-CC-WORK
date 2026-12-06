@@ -12,7 +12,7 @@ export default function Team() {
       <section className="sbg-hero sbg-hero--page sbg-gridbg">
         <div className="sbg-wrap">
           <div className="sbg-hero__copy">
-            <Label>The team / 2026</Label>
+            <Label>The team · 2026</Label>
             <h1 className="sbg-h1">The builders<br /><span className="sbg-accent">behind the blocks.</span></h1>
             <p className="sbg-lead">
               Seven students who plan the events, run the workshops and keep the community moving at Murdoch University Dubai.
@@ -37,7 +37,7 @@ export default function Team() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="01">Leadership team</Label>
+              <Label>Leadership team</Label>
               <h2 className="sbg-h2">Meet the team.</h2>
             </div>
           </div>
@@ -55,7 +55,7 @@ export default function Team() {
               </article>
             ))}
             <Link to="/passport-gateway" className="sbg-card sbg-reveal" style={{ justifyContent: 'space-between' }}>
-              <span className="sbg-card__num">/ open seat</span>
+              <span className="sbg-card__num">Open seat</span>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 <h3 className="sbg-h3">Want to build with us?</h3>
                 <p className="sbg-muted sbg-small">Join the group, come to events and help shape what we do next.</p>

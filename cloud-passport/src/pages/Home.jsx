@@ -27,7 +27,7 @@ export default function Home() {
       <section className="sbg-hero sbg-gridbg">
         <div className="sbg-wrap">
           <div className="sbg-hero__copy">
-            <Label>AWS Student Builder Group / Murdoch University Dubai</Label>
+            <Label>AWS Student Builder Group · Murdoch University Dubai</Label>
             <h1 className="sbg-h1">
               Learn cloud.<br />
               <span className="sbg-accent">Build it block<br />by block.</span>
@@ -47,9 +47,9 @@ export default function Home() {
       </section>
 
       {/* stats */}
-      <section className="sbg-section" style={{ borderBottom: '1px solid var(--line)' }}>
-        <div className="sbg-wrap" style={{ padding: 0 }}>
-          <div className="sbg-grid sbg-grid--4" style={{ borderTop: 0, borderLeft: 0 }}>
+      <section className="sbg-section">
+        <div className="sbg-wrap" style={{ paddingTop: 0, paddingBottom: 0 }}>
+          <div className="sbg-grid sbg-grid--4">
             {STATS.map((s) => (
               <div key={s.label} className="sbg-stat sbg-reveal">
                 <span className="sbg-stat__value">{s.value}</span>
@@ -65,7 +65,7 @@ export default function Home() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="01">What we do</Label>
+              <Label>What we do</Label>
               <h2 className="sbg-h2">Every skill starts<br />with one block.</h2>
             </div>
             <p className="sbg-lead">We run workshops, buildathons and AWS-backed events on campus, open to every Murdoch student and every major.</p>
@@ -74,7 +74,7 @@ export default function Home() {
             {PILLARS.map((p) => (
               <article key={p.num} className="sbg-card sbg-reveal">
                 <div className="sbg-card__top">
-                  <span className="sbg-card__num">/{p.num}</span>
+                  <span className="sbg-card__num">{p.num}</span>
                   <Tile icon={p.icon} color={p.color} size={64} />
                 </div>
                 <h3 className="sbg-h3" style={{ marginTop: 48 }}>{p.title}</h3>
@@ -90,7 +90,7 @@ export default function Home() {
         <div className="sbg-wrap">
           <div className="sbg-split">
             <div className="sbg-reveal" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-              <Label num="02">Who we are</Label>
+              <Label>Who we are</Label>
               <h2 className="sbg-h2">Led by students.<br />Supported by AWS.</h2>
               <p className="sbg-lead">
                 We're Murdoch Dubai's official AWS Student Builder Group. Every event, project and connection is built by students, for students.
@@ -100,14 +100,14 @@ export default function Home() {
             <div className="sbg-terminal sbg-reveal">
               <div className="sbg-terminal__bar">
                 <i style={{ background: 'var(--pink)' }} /><i style={{ background: 'var(--orange)' }} /><i style={{ background: 'var(--green)' }} />
-                <span style={{ marginLeft: 8 }}>whoami · aws-sbg-murdoch</span>
+                <span style={{ marginLeft: 8 }}>Why join us?</span>
               </div>
               <div className="sbg-terminal__body">
                 <p>Open to any Murdoch student who wants to build.</p>
                 <p>Workshops, buildathons and AWS-backed events.</p>
                 <p>Real skills. Zero experience needed.</p>
                 <p>Earn XP on your Builder Passport as you go.</p>
-                <p className="sbg-accent">Ready to build? You're in the right place_</p>
+                <p className="sbg-accent">Ready to build? You're in the right place.</p>
               </div>
             </div>
           </div>
@@ -119,7 +119,7 @@ export default function Home() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="03">The semester</Label>
+              <Label>The semester</Label>
               <h2 className="sbg-h2">Stack it up,<br />phase by phase.</h2>
             </div>
           </div>
@@ -141,7 +141,7 @@ export default function Home() {
         <div className="sbg-wrap">
           <div className="sbg-head sbg-reveal">
             <div>
-              <Label num="04">Event log</Label>
+              <Label>Event log</Label>
               <h2 className="sbg-h2">What we've built<br />so far.</h2>
             </div>
             <div className="sbg-btns">
@@ -168,7 +168,7 @@ export default function Home() {
       <section className="sbg-band">
         <div className="sbg-wrap">
           <div className="sbg-band__copy">
-            <span className="sbg-label"><b>05 //</b> Your first block</span>
+            <span className="sbg-label">Your first block</span>
             <h2 className="sbg-h2">Curious? That's<br />all it takes.</h2>
             <p style={{ maxWidth: 480 }}>Claim your Builder Passport, come to an event and start stacking skills with us.</p>
             <div className="sbg-btns">

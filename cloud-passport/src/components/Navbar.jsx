@@ -20,7 +20,7 @@ export default function Navbar() {
       <header className="sbg-nav">
         <div className="sbg-wrap">
           <Link to="/home" className="sbg-nav__logo" aria-label="AWS SBG at Murdoch University – Dubai Campus, home">
-            <img src="/brand/sbg-banner-dark.png" alt="AWS Student Builder Groups, Murdoch University Dubai Campus" />
+            <img src="/brand/sbg-banner-light.png" alt="AWS Student Builder Groups, Murdoch University Dubai Campus" />
           </Link>
           <nav aria-label="Main">
             <ul className="sbg-nav__links">
