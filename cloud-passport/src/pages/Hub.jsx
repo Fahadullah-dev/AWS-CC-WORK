@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import BlockStack from '../components/sbg/BlockStack'
-import { Label, Tile, Checker, Arrow } from '../components/sbg/ui'
+import { Label, Tile, Arrow, PaperCards } from '../components/sbg/ui'
 import { useReveal } from '../hooks/useReveal'
 
 const PILLARS = [
@@ -15,8 +15,8 @@ const PILLARS = [
 ]
 
 const CERTS = [
-  { level: 'Associate', title: 'Solutions Architect', code: 'SAA-C03', icon: 'nodes', color: 'blue', pos: 'back' },
-  { level: 'Foundational', title: 'Cloud Practitioner', code: 'CLF-C02', icon: 'spark', color: 'orange', pos: 'front' },
+  { level: 'Associate', title: 'Solutions Architect', code: 'SAA-C03', icon: 'nodes', color: 'blue' },
+  { level: 'Foundational', title: 'Cloud Practitioner', code: 'CLF-C02', icon: 'spark', color: 'orange' },
 ]
 
 const ROADMAP = [
@@ -56,26 +56,10 @@ export default function Hub() {
               <a href="https://aws.amazon.com/getting-started/" target="_blank" rel="noreferrer" className="sbg-btn sbg-btn--primary">AWS getting started ↗</a>
             </div>
           </div>
-          <div className="sbg-hero__stage sbg-certs" aria-label="Example certificates you can work towards">
-            {CERTS.map((c) => (
-              <div key={c.title} className={`sbg-cert sbg-cert--${c.pos}`}>
-                <div className="sbg-cert__top">
-                  <span className="sbg-cert__level" style={{ background: `var(--t-${c.color})` }}>{c.level}</span>
-                  <Checker size={34} />
-                </div>
-                <p className="sbg-cert__kicker">Certificate of achievement</p>
-                <h3 className="sbg-cert__title">{c.title}</h3>
-                <div className="sbg-cert__name">
-                  <span>Awarded to</span>
-                  <b>You, soon</b>
-                </div>
-                <div className="sbg-cert__foot">
-                  <span>{c.code}</span>
-                  <Tile icon={c.icon} color={c.color} size={46} />
-                </div>
-              </div>
-            ))}
-          </div>
+          <PaperCards
+            label="Example certificates you can work towards"
+            cards={CERTS.map((c) => ({ ...c, pill: c.level, kicker: 'Certificate of achievement', lineLabel: 'Awarded to', lineValue: 'You, soon', foot: c.code }))}
+          />
         </div>
       </section>
 

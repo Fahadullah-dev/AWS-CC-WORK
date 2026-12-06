@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import BlockStack from '../components/sbg/BlockStack'
-import { Label, Tile } from '../components/sbg/ui'
+import { Label, Tile, PaperCards } from '../components/sbg/ui'
 import { useReveal } from '../hooks/useReveal'
 import { LINKS } from '../data/site'
 
@@ -35,9 +34,26 @@ export default function Contact() {
               <button type="button" onClick={copy} className="sbg-btn">{copied ? 'Copied ✓' : 'Copy email address'}</button>
             </div>
           </div>
-          <div className="sbg-hero__stage">
-            <BlockStack count={10} maxSize={64} perRow={6} hint="" />
-          </div>
+          <PaperCards
+            tint="blue"
+            label="Example message and reply"
+            cards={[
+              {
+                pill: 'New message', color: 'pink', icon: 'spark',
+                kicker: 'From: a curious student',
+                body: <p className="sbg-bubble">Hi! Can I join the group even if I've never used AWS?</p>,
+                foot: 'Inbox',
+              },
+              {
+                pill: 'Reply', color: 'green', icon: 'loops',
+                kicker: 'From: AWS SBG team',
+                body: <p className="sbg-bubble sbg-bubble--me">Of course! Come to our next event, no experience needed.</p>,
+                lineLabel: 'Reply time',
+                lineValue: 'Within 48 hours',
+                foot: 'Sent ✓',
+              },
+            ]}
+          />
         </div>
       </section>
 

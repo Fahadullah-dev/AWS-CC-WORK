@@ -1,7 +1,12 @@
 import BlockStack from '../components/sbg/BlockStack'
-import { Label, Tile, Arrow } from '../components/sbg/ui'
+import { Label, Tile, Arrow, PaperCards } from '../components/sbg/ui'
 import { useReveal } from '../hooks/useReveal'
 import { LINKS, PAST_EVENTS, STATS } from '../data/site'
+
+const TICKETS = [
+  { ...PAST_EVENTS.find((e) => e.id === 'ctf'), short: 'Capture the Flag' },
+  { ...PAST_EVENTS.find((e) => e.id === 'family-feud'), short: 'AWS Family Feud' },
+]
 
 export default function Events() {
   const ref = useReveal()
@@ -21,9 +26,20 @@ export default function Events() {
               <a href={LINKS.meetupEvents} target="_blank" rel="noreferrer" className="sbg-btn sbg-btn--primary">Upcoming events on Meetup ↗</a>
             </div>
           </div>
-          <div className="sbg-hero__stage">
-            <BlockStack count={12} maxSize={64} perRow={6} hint="" />
-          </div>
+          <PaperCards
+            tint="orange"
+            label="Tickets from two of our past events"
+            cards={TICKETS.map((ev) => ({
+              pill: `${ev.day} ${ev.month} ${ev.year}`,
+              color: ev.color,
+              icon: ev.icon,
+              kicker: 'Past event · Admit one',
+              title: ev.short,
+              lineLabel: 'Where',
+              lineValue: ev.place.replace(', Murdoch University Dubai', ''),
+              foot: `${ev.attendees} builders came`,
+            }))}
+          />
         </div>
       </section>
 
@@ -52,6 +68,7 @@ export default function Events() {
                   <p className="sbg-muted" style={{ maxWidth: 720 }}>{e.summary}</p>
                   <div className="sbg-meta">
                     <span><b>{e.attendees}</b> attendees</span>
+                    {e.time && <span>{e.time}</span>}
                     <span>{e.place}</span>
                   </div>
                   <div className="sbg-tags">
@@ -66,8 +83,11 @@ export default function Events() {
                       ))}
                     </div>
                   )}
-                  {e.reel && (
-                    <a href={e.reel} target="_blank" rel="noreferrer" className="sbg-link">Watch the recap reel on Instagram ↗</a>
+                  {(e.reel || e.partner) && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 24px' }}>
+                      {e.reel && <a href={e.reel} target="_blank" rel="noreferrer" className="sbg-link">Watch the recap reel on Instagram ↗</a>}
+                      {e.partner && <a href={e.partner.url} target="_blank" rel="noreferrer" className="sbg-link">{e.partner.name} ↗</a>}
+                    </div>
                   )}
                 </div>
               </li>
