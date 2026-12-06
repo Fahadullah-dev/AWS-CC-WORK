@@ -46,6 +46,7 @@ export const PAST_EVENTS = [
     summary: 'A team game show built on AWS questions: buzzers, strikes and steals. Teams formed on the day and raced to guess the most popular answers.',
     tags: ['Game', 'AWS', 'Teams'],
     attendees: 15, icon: 'loops', color: 'orange',
+    photos: ['/event/family-feud/family-feud-3.jpg', '/event/family-feud/family-feud-2.jpg', '/event/family-feud/family-feud-1.jpg'],
   },
   {
     id: 'ai-detective',
@@ -55,6 +56,7 @@ export const PAST_EVENTS = [
     summary: 'An interactive session led by Mrs Anitha on how AI-generated images are made and how to spot them, with a live AWS-powered demo.',
     tags: ['AI', 'Image forensics', 'Live demo'],
     attendees: 21, icon: 'prism', color: 'purple',
+    photos: ['/event/ai-detective/ai-detective-3.jpg', '/event/ai-detective/ai-detective-1.jpg', '/event/ai-detective/ai-detective-2.jpg'],
   },
   {
     id: 'laptops-to-cloud',
@@ -64,6 +66,7 @@ export const PAST_EVENTS = [
     summary: 'A hands-on workshop: we built a network from the devices in the room, hit the limits of local hosting, then launched EC2 instances in an AWS Skill Builder lab and earned a certificate.',
     tags: ['Workshop', 'Amazon EC2', 'Skill Builder'],
     attendees: 36, icon: 'connect', color: 'blue',
+    photos: ['/event/laptops-to-cloud/laptops-to-cloud-4.jpg', '/event/laptops-to-cloud/laptops-to-cloud-1.jpg', '/event/laptops-to-cloud/laptops-to-cloud-2.jpg', '/event/laptops-to-cloud/laptops-to-cloud-3.jpg'],
   },
   {
     id: 'ctf',
