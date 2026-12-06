@@ -36,6 +36,16 @@
 .ep-tab:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .ep-tab.is-active { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 .ep-tab--plain { background: transparent; }
+.ep-tab--home { background: var(--orange); border-color: var(--orange); color: #fff; box-shadow: 0 6px 16px rgba(255, 98, 0, .28); }
+.ep-tab--home:hover { box-shadow: 0 10px 22px rgba(255, 98, 0, .38); }
+.ep-top__actions { display: flex; align-items: center; gap: 8px; }
+.ep-top__home {
+  display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; border-radius: 999px;
+  font-family: var(--display); font-size: 13px; background: var(--orange); color: #fff;
+  box-shadow: 0 6px 16px rgba(255, 98, 0, .28); transition: transform .15s ease;
+}
+.ep-top__home:hover { transform: translateY(-2px); }
+@media (max-width: 520px) { .ep-top__home span { display: none; } .ep-top__home { padding: 11px 14px; } }
 .ep-tab--danger { background: transparent; color: #E5484D; border-color: rgba(229, 72, 77, .4); }
 
 /* main card that holds each screen */

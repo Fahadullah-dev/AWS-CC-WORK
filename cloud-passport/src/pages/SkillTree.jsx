@@ -3,7 +3,7 @@ import { generateClient } from 'aws-amplify/api';
 import { getCurrentUser } from 'aws-amplify/auth';
 import { listEvents, listAttendances } from '../graphql/queries';
 
-const SKILL_ICONS = { Compute: '/icons/compute.png', Networking: '/icons/network.png', Security: '/icons/security.png', 'AI/ML': '/icons/ai.png', General: '/icons/logo.svg' };
+const SKILL_ICONS = { Compute: '/icons/compute.png', Networking: '/icons/network.png', Security: '/icons/security.png', 'AI/ML': '/icons/ai.png', General: '/brand/sbg-checker.png' };
 
 export default function SkillTree({ tracksToShow }) {
   const [loading, setLoading] = useState(true);
@@ -55,7 +55,7 @@ export default function SkillTree({ tracksToShow }) {
   return (
     <div style={{ backgroundColor: 'var(--paper)', padding: '25px', color: 'var(--ink)', boxSizing: 'border-box' }}>
       <h2 style={{ marginTop: 0, fontWeight: '700', fontSize: '18px', borderBottom: '1px solid var(--ep-line)', paddingBottom: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <img src="/icons/logo.svg" alt="Cloud" style={{ height: '24px', objectFit: 'contain' }} />
+        <img src="/brand/sbg-checker.png" alt="AWS SBG" style={{ height: '26px', width: '26px', borderRadius: '6px' }} />
           [ OPEN WORLD SKILLS ]
         </h2>
         
@@ -69,7 +69,7 @@ export default function SkillTree({ tracksToShow }) {
           <div key={trackName} style={{ marginBottom: '40px', marginTop: '20px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px', flexWrap: 'wrap', gap: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <img src={SKILL_ICONS[trackName] || '/icons/logo.svg'} alt={trackName} style={{ width: '28px', height: '28px', objectFit: 'contain' }} />
+                <img src={SKILL_ICONS[trackName] || '/brand/sbg-checker.png'} alt={trackName} style={{ width: '28px', height: '28px', objectFit: 'contain' }} />
                 <h3 style={{ margin: 0, fontWeight: '700', fontSize: '16px', textTransform: 'uppercase' }}>{trackName}</h3>
               </div>
               <span style={{ fontWeight: '700', fontSize: '10px', border: '1px solid var(--ep-line)', padding: '4px 8px', backgroundColor: 'var(--bg)' }}>UNLOCKED: {unlockedCount}/{skillsInThisTrack.length}</span>

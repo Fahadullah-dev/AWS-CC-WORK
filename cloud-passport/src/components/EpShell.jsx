@@ -17,6 +17,8 @@ export default function EpShell({ tabs = [], active, onSelect, actions = [], wid
           <Link to="/home" className="ep-top__logo" aria-label="Back to the AWS SBG website">
             <img src={theme === 'dark' ? '/brand/sbg-banner-dark.png' : '/brand/sbg-banner-light.png'} alt="AWS Student Builder Groups, Murdoch University Dubai Campus" />
           </Link>
+          <div className="ep-top__actions">
+            <Link to="/home" className="ep-top__home">←<span> Website</span></Link>
           <button
             type="button"
             className="sbg-theme"
@@ -26,6 +28,7 @@ export default function EpShell({ tabs = [], active, onSelect, actions = [], wid
           >
             {theme === 'dark' ? '☀' : '☾'}
           </button>
+          </div>
         </header>
 
         {(tabs.length > 0 || actions.length > 0) && (

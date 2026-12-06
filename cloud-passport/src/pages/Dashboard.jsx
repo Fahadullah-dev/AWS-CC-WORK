@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { signOut } from 'aws-amplify/auth';
 import { generateClient } from 'aws-amplify/api';
 import Passport from './Passport';
@@ -25,7 +24,6 @@ export default function Dashboard({ user }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTerminated, setIsTerminated] = useState(false);
   const [hasArchives, setHasArchives] = useState(false);
-  const navigate = useNavigate();
 
   const userEmail = user?.signInDetails?.loginId || '';
   const isGroupLeader = ['34675845@student.murdoch.edu.au'].includes(userEmail);
@@ -67,7 +65,6 @@ export default function Dashboard({ user }) {
       active={active}
       onSelect={setCurrentIndex}
       actions={isTerminated ? [] : [
-        { label: 'Back to website', onClick: () => navigate('/home') },
         { label: 'Log out', kind: 'danger', onClick: async () => { await signOut(); window.location.reload(); } },
       ]}
     >

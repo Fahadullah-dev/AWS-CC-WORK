@@ -40,7 +40,7 @@ export default function PublicPassport() {
       <div style={cardStyle}>
         
         <div style={{ backgroundColor: '#9b68f6', padding: '15px 20px', borderBottom: '4px solid black', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px' }}>
-          <img src="/icons/logo.svg" style={{ height: '20px', objectFit: 'contain' }} alt="Logo" />
+          <img src="/brand/sbg-checker.png" style={{ height: '22px', width: '22px', borderRadius: '5px' }} alt="AWS SBG" />
           <h2 style={{ color: 'white', margin: 0, fontSize: '14px', fontWeight: '900', letterSpacing: '1px', textTransform: 'uppercase' }}>PUBLIC PASSPORT VIEW</h2>
         </div>
 

@@ -34,7 +34,7 @@ export default function Community() {
 
   const downloadCard = async () => {
     const element = document.getElementById('linkedin-passport-card');
-    const canvas = await html2canvas(element, { scale: 3 }); 
+    const canvas = await html2canvas(element, { scale: 3, backgroundColor: null, useCORS: true }); 
     const data = canvas.toDataURL('image/png');
     const link = document.createElement('a');
     link.href = data;
@@ -59,65 +59,67 @@ export default function Community() {
   return (
     <div style={{ backgroundColor: 'var(--paper)', padding: '20px', color: 'var(--ink)', boxSizing: 'border-box' }}>
       <h2 style={{ marginTop: 0, fontWeight: '700', fontSize: '18px', borderBottom: '1px solid var(--ep-line)', paddingBottom: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <img src="/icons/logo.svg" alt="Cloud" style={{ height: '24px', objectFit: 'contain' }} />
-        [ NETWORK & SHOWCASE ]
+        <img src="/brand/sbg-checker.png" alt="AWS SBG" style={{ height: '26px', width: '26px', borderRadius: '6px' }} />
+        Network & leaderboard
       </h2>
 
       {myProfile && (
-        <div style={{ marginBottom: '40px', backgroundColor: 'var(--paper)', padding: '15px', border: '1.5px dashed var(--line)', boxSizing: 'border-box' }}>
-          <h3 style={{ margin: '0 0 15px 0', fontWeight: '700', fontSize: '13px', color: 'var(--ink)' }}>&gt; EXPORT TO LINKEDIN</h3>
-          
-          <div style={{ width: '100%', overflowX: 'auto', paddingBottom: '10px' }}>
-            <div id="linkedin-passport-card" style={{ 
-              backgroundColor: 'var(--night)', color: 'white', border: '4px solid #333', 
-              padding: '20px 20px 65px 20px', width: '400px', height: '270px', margin: '0 auto', 
-              position: 'relative', overflow: 'hidden', boxSizing: 'border-box',
-              display: 'flex', flexDirection: 'column', justifyContent: 'space-between'
+        <div style={{ marginBottom: '36px', padding: '18px', borderRadius: '20px', backgroundColor: 'var(--paper)', border: '1px solid var(--line)', boxSizing: 'border-box' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '14px', flexWrap: 'wrap' }}>
+            <h3 style={{ margin: 0, fontWeight: '400', fontSize: '17px', color: 'var(--ink)' }}>Share your badge on LinkedIn</h3>
+            <span style={{ fontFamily: 'var(--display)', fontSize: '11px', padding: '4px 10px', borderRadius: '999px', background: 'var(--t-blue)', color: 'var(--ink)' }}>PNG · ready to post</span>
+          </div>
+
+          <div style={{ width: '100%', overflowX: 'auto', paddingBottom: '6px' }}>
+            {/* Fixed colours so the downloaded image looks the same in light and dark mode */}
+            <div id="linkedin-passport-card" style={{
+              width: '440px', height: '260px', margin: '0 auto', boxSizing: 'border-box', position: 'relative', overflow: 'hidden',
+              backgroundColor: '#F6F3EE', borderRadius: '22px', padding: '18px', color: '#131A2A', border: '1px solid #E6E0D6',
+              fontFamily: "'Amazon Ember Duospace', ui-monospace, monospace", display: 'flex', flexDirection: 'column', gap: '12px'
             }}>
-              <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '6px', backgroundImage: 'linear-gradient(90deg, #0578FF, #B052FF)' }}></div>
-              <img src="/icons/aws-white.png" style={{ position: 'absolute', top: '18px', right: '15px', width: '40px', objectFit: 'contain', zIndex: 10 }} alt="AWS" />
-              <img src="/icons/purple-banner.png" style={{ position: 'absolute', bottom: '0', left: '0', width: '60%', height: 'auto', display: 'block', zIndex: 10 }} alt="AWS SBG Banner" />
-              <div style={{ position: 'absolute', bottom: '60px', right: '15px', opacity: 0.1, pointerEvents: 'none' }}>
-                 <img src="/icons/logo.svg" style={{width: '120px', objectFit: 'contain'}} alt="watermark"/>
+              {/* brand tiles in the corner */}
+              <div style={{ position: 'absolute', right: '-14px', bottom: '-14px', display: 'grid', gridTemplateColumns: 'repeat(2, 46px)', gap: '0', transform: 'rotate(-8deg)', opacity: 0.95 }}>
+                <img src="/brand/icons/spark-orange.svg" style={{ width: '46px', height: '46px' }} alt="" />
+                <img src="/brand/icons/nodes-blue.svg" style={{ width: '46px', height: '46px' }} alt="" />
+                <img src="/brand/sbg-checker.png" style={{ width: '46px', height: '46px' }} alt="" />
+                <img src="/brand/icons/loops-green.svg" style={{ width: '46px', height: '46px' }} alt="" />
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '15px', position: 'relative', zIndex: 2 }}>
-                <img src={myProfile.avatar_url} style={{ width: '65px', height: '65px', border: '3px solid #FF6200', objectFit: 'cover', flexShrink: 0 }} alt="PFP" />
-                <div style={{ flex: 1, minWidth: 0, paddingRight: '55px' }}>
-                  <div style={{ fontWeight: '700', fontSize: '24px', textTransform: 'uppercase', lineHeight: '1.1', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{myProfile.full_name}</div>
-                  <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#3FBF2A', marginTop: '6px', letterSpacing: '1px', textTransform: 'uppercase' }}>{myProfile.major?.join(' + ')}</div>
-                </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <img src="/brand/sbg-banner-light.png" style={{ height: '30px', width: 'auto' }} alt="AWS Student Builder Groups, Murdoch University Dubai" />
+                <span style={{ fontSize: '10px', padding: '4px 10px', borderRadius: '999px', backgroundColor: '#131A2A', color: '#FFFFFF' }}>Builder Passport</span>
               </div>
-              
-              <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #444', borderBottom: '1px solid #444', padding: '12px 0', position: 'relative', zIndex: 2 }}>
-                <div style={{ textAlign: 'center', flex: 1 }}>
-                  <div style={{ fontSize: '20px', fontWeight: '700', color: '#FF6200' }}>{currentTotalXp}</div>
-                  <div style={{ fontSize: '9px', fontWeight: '700', letterSpacing: '1px', color: 'var(--muted)' }}>TOTAL XP</div>
-                </div>
-                <div style={{ width: '1px', backgroundColor: '#444' }}></div>
-                <div style={{ textAlign: 'center', flex: 1 }}>
-                  <div style={{ fontSize: '20px', fontWeight: '700', color: 'white' }}>LVL {currentLevel}</div>
-                  <div style={{ fontSize: '9px', fontWeight: '700', letterSpacing: '1px', color: 'var(--muted)' }}>BUILDER LVL</div>
-                </div>
-                <div style={{ width: '1px', backgroundColor: '#444' }}></div>
-                <div style={{ textAlign: 'center', flex: 1 }}>
-                  <div style={{ fontSize: '20px', fontWeight: '700', color: '#0578FF' }}>{myRank}/{totalUsers}</div>
-                  <div style={{ fontSize: '9px', fontWeight: '700', letterSpacing: '1px', color: 'var(--muted)' }}>GLOBAL RANK</div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '12px', border: '1px solid #E6E0D6' }}>
+                <div style={{ width: '62px', height: '62px', flexShrink: 0, borderRadius: '14px', backgroundColor: '#FFE7D6', backgroundImage: `url(${myProfile.avatar_url})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: '21px', lineHeight: '1.15', letterSpacing: '-0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{myProfile.full_name}</div>
+                  <div style={{ display: 'flex', gap: '6px', marginTop: '6px', alignItems: 'center' }}>
+                    <span style={{ fontSize: '10px', padding: '3px 9px', borderRadius: '999px', backgroundColor: '#E2F8DA' }}>{myProfile.major?.join(' + ')}</span>
+                    <span style={{ fontSize: '10px', padding: '3px 9px', borderRadius: '999px', backgroundColor: '#F0E3FF', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <img src={TIER_ICONS[currentTier]} style={{ width: '11px', height: '11px' }} alt="" />{currentTier.charAt(0) + currentTier.slice(1).toLowerCase()}
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', position: 'relative', zIndex: 2 }}>
-                <img src={TIER_ICONS[currentTier]} style={{ width: '16px', height: '16px' }} alt="Tier" />
-                <div style={{ fontSize: '12px', fontWeight: '700', color: 'white', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                  {currentTier} TIER
-                </div>
+              <div style={{ display: 'flex', gap: '8px', paddingRight: '70px' }}>
+                {[
+                  { value: currentTotalXp, label: 'Total XP', bg: '#FFE7D6' },
+                  { value: `Lvl ${currentLevel}`, label: 'Builder level', bg: '#DDEBFF' },
+                  { value: `#${myRank}`, label: `of ${totalUsers} builders`, bg: '#FFE1EC' },
+                ].map((s) => (
+                  <div key={s.label} style={{ flex: 1, backgroundColor: s.bg, borderRadius: '14px', padding: '10px 12px' }}>
+                    <div style={{ fontSize: '20px', lineHeight: '1', letterSpacing: '-0.03em' }}>{s.value}</div>
+                    <div style={{ fontSize: '9px', color: '#5B6272', marginTop: '5px', fontFamily: "'Inter', system-ui, sans-serif" }}>{s.label}</div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
 
-          <button onClick={downloadCard} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: '100%', maxWidth: '400px', margin: '15px auto 0 auto', padding: '12px', backgroundColor: '#0578FF', color: 'white', border: '1px solid var(--ep-line)', fontWeight: '700', cursor: 'pointer', boxShadow: 'var(--shadow)', fontSize: '11px' }}>
-            <img src="/icons/download.png" style={{ width: '30px' }} alt="Download" />
-            DOWNLOAD BADGE FOR LINKEDIN
+          <button onClick={downloadCard} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: '100%', maxWidth: '440px', margin: '14px auto 0', padding: '13px', backgroundColor: 'var(--ink)', color: 'var(--on-ink)', border: 'none', cursor: 'pointer', fontSize: '13px' }}>
+            Download badge for LinkedIn ↓
           </button>
         </div>
       )}

@@ -225,7 +225,7 @@ export default function Passport({ onTerminated }) {
       {isEditing ? (
          <div style={{ padding: '25px', boxSizing: 'border-box' }}>
          <h3 style={{ marginTop: 0, fontWeight: '700', fontSize: '18px', borderBottom: '1px solid var(--ep-line)', paddingBottom: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-           <img src="/icons/logo.svg" alt="Cloud" style={{ height: '24px', objectFit: 'contain' }} />
+           <img src="/brand/sbg-checker.png" alt="AWS SBG" style={{ height: '26px', width: '26px', borderRadius: '6px' }} />
            [ {profile ? 'EDIT IDENTITY' : 'INITIALIZE PASSPORT'} ]
          </h3>
          <form onSubmit={saveProfile} style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '20px' }}>
@@ -298,7 +298,7 @@ export default function Passport({ onTerminated }) {
         <>
           <div style={{ backgroundColor: 'var(--night)', padding: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', borderBottom: '4px solid #FF6200' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <img src="/icons/logo.svg" style={{ height: '20px', objectFit: 'contain' }} alt="Logo" />
+              <img src="/brand/sbg-checker.png" style={{ height: '22px', width: '22px', borderRadius: '5px' }} alt="AWS SBG" />
               <h2 style={{ color: 'white', margin: 0, fontSize: '14px', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase' }}>OFFICIAL BUILDER ID</h2>
             </div>
             <div style={{ display: 'flex', gap: '8px' }}>
