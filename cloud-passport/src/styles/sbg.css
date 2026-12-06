@@ -58,6 +58,23 @@
 .sbg-section .sbg-wrap { padding: clamp(48px, 7vw, 96px) var(--pad); }
 .sbg-gridbg { background: none; }
 
+/* slow-motion blocks floating behind the page */
+.sbg-main, .sbg-footer { position: relative; z-index: 1; }
+.sbg-space { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.sbg-space__block {
+  position: absolute; top: 0; opacity: .18;
+  animation-name: sbg-drift; animation-timing-function: linear; animation-iteration-count: infinite;
+  will-change: transform;
+}
+.sbg-space__block img { width: 100%; height: 100%; border-radius: 12%; }
+@keyframes sbg-drift {
+  0%   { transform: translate3d(0, -20vh, 0) rotate(0deg); }
+  50%  { transform: translate3d(var(--sway), 50vh, 0) rotate(calc(var(--spin) / 2)); }
+  100% { transform: translate3d(0, 120vh, 0) rotate(var(--spin)); }
+}
+@media (max-width: 600px) { .sbg-space__block { opacity: .13; } .sbg-space__block:nth-child(even) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sbg-space { display: none; } }
+
 /* ---------- type ---------- */
 .sbg-label {
   display: inline-flex; gap: 8px; align-items: center; align-self: flex-start;

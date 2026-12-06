@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './Navbar'
 import Footer from './Footer'
+import SpaceBlocks from './sbg/SpaceBlocks'
 import '../styles/sbg.css'
 
 const TITLES = {
@@ -23,6 +24,7 @@ export default function PublicLayout() {
 
   return (
     <div className="sbg">
+      <SpaceBlocks />
       <Navbar />
       <main className="sbg-main">
         <Outlet />
