@@ -164,6 +164,30 @@
 .sbg-hero__photo { margin: 0; align-self: center; }
 .sbg-hero__photo img { aspect-ratio: 4 / 3; }
 
+/* certificate cards (Learning Hub hero) */
+.sbg .sbg-hero__stage.sbg-certs { display: grid; place-items: center; min-height: 460px; background-color: var(--t-green); }
+.sbg-cert {
+  position: absolute; width: min(330px, 74%); padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 10px;
+  background: var(--paper); border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+  background-image: repeating-linear-gradient(45deg, transparent 0 10px, rgba(19, 26, 42, .025) 10px 11px);
+}
+.sbg-cert::after { content: ''; position: absolute; inset: 8px; border: 1.5px dashed rgba(19, 26, 42, .14); border-radius: 16px; pointer-events: none; }
+.sbg-cert--back { transform: translate(16%, -24%) rotate(6deg); animation: sbg-float-b 6s ease-in-out infinite; }
+.sbg-cert--front { transform: translate(-12%, 22%) rotate(-4deg); animation: sbg-float-f 6s ease-in-out infinite; z-index: 1; }
+@keyframes sbg-float-b { 50% { transform: translate(16%, -27%) rotate(7deg); } }
+@keyframes sbg-float-f { 50% { transform: translate(-12%, 19%) rotate(-3deg); } }
+.sbg-cert__top { display: flex; justify-content: space-between; align-items: center; }
+.sbg-cert__level { font-family: var(--display); font-size: 11px; padding: 4px 10px; border-radius: 999px; }
+.sbg-cert__kicker { font-family: var(--display); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 6px !important; }
+.sbg-cert__title { font-family: var(--display); font-size: clamp(19px, 2vw, 24px); line-height: 1.15; letter-spacing: -0.02em; }
+.sbg-cert__name { display: flex; flex-direction: column; padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); margin-top: 4px; }
+.sbg-cert__name span { font-size: 11px; color: var(--muted); }
+.sbg-cert__name b { font-family: var(--display); font-weight: 400; font-size: 16px; }
+.sbg-cert__foot { display: flex; justify-content: space-between; align-items: flex-end; font-family: var(--display); font-size: 11px; color: var(--muted); }
+.sbg-cert__foot .sbg-tile { border-radius: 50%; }
+@media (max-width: 600px) { .sbg .sbg-hero__stage.sbg-certs { min-height: 420px; } .sbg-cert { width: 72%; padding: 18px 18px 14px; } }
+@media (prefers-reduced-motion: reduce) { .sbg-cert { animation: none; } }
+
 /* ---------- block stack animation ---------- */
 .sbg-blocks { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; }
 .sbg-blocks__floor { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(19, 26, 42, .07); }

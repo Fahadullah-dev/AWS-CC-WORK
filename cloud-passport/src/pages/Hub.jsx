@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import BlockStack from '../components/sbg/BlockStack'
-import { Label, Tile, Arrow } from '../components/sbg/ui'
+import { Label, Tile, Checker, Arrow } from '../components/sbg/ui'
 import { useReveal } from '../hooks/useReveal'
 
 const PILLARS = [
@@ -12,6 +12,11 @@ const PILLARS = [
   { name: 'AI / ML', aws: 'SageMaker / Rekognition', url: 'https://aws.amazon.com/machine-learning/', icon: 'spark', color: 'orange' },
   { name: 'DevOps', aws: 'CodePipeline / CloudFormation', url: 'https://aws.amazon.com/devops/', icon: 'link', color: 'blue' },
   { name: 'Containers', aws: 'ECS / EKS', url: 'https://aws.amazon.com/containers/', icon: 'ring', color: 'purple' },
+]
+
+const CERTS = [
+  { level: 'Associate', title: 'Solutions Architect', code: 'SAA-C03', icon: 'nodes', color: 'blue', pos: 'back' },
+  { level: 'Foundational', title: 'Cloud Practitioner', code: 'CLF-C02', icon: 'spark', color: 'orange', pos: 'front' },
 ]
 
 const ROADMAP = [
@@ -51,8 +56,25 @@ export default function Hub() {
               <a href="https://aws.amazon.com/getting-started/" target="_blank" rel="noreferrer" className="sbg-btn sbg-btn--primary">AWS getting started ↗</a>
             </div>
           </div>
-          <div className="sbg-hero__stage">
-            <BlockStack count={12} maxSize={64} perRow={6} hint="" />
+          <div className="sbg-hero__stage sbg-certs" aria-label="Example certificates you can work towards">
+            {CERTS.map((c) => (
+              <div key={c.title} className={`sbg-cert sbg-cert--${c.pos}`}>
+                <div className="sbg-cert__top">
+                  <span className="sbg-cert__level" style={{ background: `var(--t-${c.color})` }}>{c.level}</span>
+                  <Checker size={34} />
+                </div>
+                <p className="sbg-cert__kicker">Certificate of achievement</p>
+                <h3 className="sbg-cert__title">{c.title}</h3>
+                <div className="sbg-cert__name">
+                  <span>Awarded to</span>
+                  <b>You, soon</b>
+                </div>
+                <div className="sbg-cert__foot">
+                  <span>{c.code}</span>
+                  <Tile icon={c.icon} color={c.color} size={46} />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
