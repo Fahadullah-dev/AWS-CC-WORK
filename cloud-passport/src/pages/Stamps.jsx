@@ -45,7 +45,7 @@ export default function Stamps() {
     loadStamps();
   }, []);
 
-  if (loading) return <div style={{ padding: '50px', textAlign: 'center', fontWeight: '900', color: 'black' }}>SYNCING REWARDS...</div>;
+  if (loading) return <div style={{ padding: '50px', textAlign: 'center', fontWeight: '700', color: 'var(--ink)' }}>SYNCING REWARDS...</div>;
 
   // FORMATS DATE EXACTLY AS: "3 MAY 26"
   const formatDate = (date) => {
@@ -56,18 +56,18 @@ export default function Stamps() {
   const renderGrid = (items) => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', gap: '15px' }}>
       {items.map(s => (
-        <div key={s.id} style={{ border: s.collected ? '3px solid black' : '2px dashed #ccc', padding: '15px 5px', textAlign: 'center', backgroundColor: s.collected ? 'white' : '#f9f9f9', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+        <div key={s.id} style={{ border: s.collected ? '1px solid var(--ep-line)' : '1.5px dashed var(--line)', padding: '15px 5px', textAlign: 'center', backgroundColor: s.collected ? 'var(--paper)' : 'var(--bg)', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
           <img src={s.emoji || "/icons/speaker.svg"} style={{ width: '40px', height: '40px', objectFit: 'contain', marginBottom: '8px', filter: s.collected ? 'none' : 'grayscale(1) opacity(0.2)' }} alt="stamp" />
-          <div style={{ fontSize: '10px', fontWeight: '900', textTransform: 'uppercase', wordWrap: 'break-word' }}>{s.name}</div>
+          <div style={{ fontSize: '10px', fontWeight: '700', textTransform: 'uppercase', wordWrap: 'break-word' }}>{s.name}</div>
           
           {s.collected && (
-            <div style={{ fontSize: '9px', color: '#666', marginTop: '8px', fontWeight: 'bold', borderTop: '2px dotted #ccc', paddingTop: '6px', width: '100%' }}>
-              ACQUIRED:<br/><span style={{ color: 'black' }}>{formatDate(s.earnedDate)}</span>
+            <div style={{ fontSize: '9px', color: 'var(--muted)', marginTop: '8px', fontWeight: 'bold', borderTop: '2px dotted #ccc', paddingTop: '6px', width: '100%' }}>
+              ACQUIRED:<br/><span style={{ color: 'var(--ink)' }}>{formatDate(s.earnedDate)}</span>
             </div>
           )}
           
           {s.collected && (
-            <div style={{ position: 'absolute', top: '-6px', right: '-6px', backgroundColor: '#FF9900', border: '2px solid black', width: '18px', height: '18px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '2px 2px 0px black' }}>
+            <div style={{ position: 'absolute', top: '-6px', right: '-6px', backgroundColor: '#FF6200', border: '1px solid var(--ep-line)', width: '18px', height: '18px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'var(--shadow)' }}>
               <img src="/icons/check.png" style={{ width: '10px' }} alt="check" />
             </div>
           )}
@@ -77,27 +77,27 @@ export default function Stamps() {
   );
 
   return (
-    <div style={{ backgroundColor: 'white', padding: '25px', color: 'black', boxSizing: 'border-box' }}>
-      <h2 style={{ marginTop: 0, fontWeight: '900', fontSize: '18px', borderBottom: '4px solid black', paddingBottom: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+    <div style={{ backgroundColor: 'var(--paper)', padding: '25px', color: 'var(--ink)', boxSizing: 'border-box' }}>
+      <h2 style={{ marginTop: 0, fontWeight: '700', fontSize: '18px', borderBottom: '1px solid var(--ep-line)', paddingBottom: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
         <img src="/icons/logo.svg" alt="Cloud" style={{ height: '24px', objectFit: 'contain' }} />
           [ STAMP LOG ]
         </h2>
 
       <div style={{ marginBottom: '40px', marginTop: '20px' }}>
-        <h3 style={{ fontSize: '13px', fontWeight: '900', backgroundColor: '#9b68f6', color: 'white', display: 'inline-block', padding: '5px 15px', marginBottom: '15px' }}>
+        <h3 style={{ fontSize: '13px', fontWeight: '700', backgroundColor: '#B052FF', color: 'white', display: 'inline-block', padding: '5px 15px', marginBottom: '15px' }}>
           RARE COLLECTIONS
         </h3>
         {rareStamps.length === 0 ? (
-          <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#ccc' }}>NO RARE STAMPS DISCOVERED YET.</div>
+          <div style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--muted)' }}>NO RARE STAMPS DISCOVERED YET.</div>
         ) : renderGrid(rareStamps)}
       </div>
 
       <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ fontSize: '13px', fontWeight: '900', backgroundColor: 'black', color: 'white', display: 'inline-block', padding: '5px 15px', marginBottom: '15px' }}>
+        <h3 style={{ fontSize: '13px', fontWeight: '700', backgroundColor: 'var(--night)', color: 'white', display: 'inline-block', padding: '5px 15px', marginBottom: '15px' }}>
           ALL MISSION BADGES
         </h3>
         {stamps.length === 0 ? (
-          <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#999' }}>NO DATA FOUND</div>
+          <div style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--muted)' }}>NO DATA FOUND</div>
         ) : renderGrid(stamps)}
       </div>
     </div>

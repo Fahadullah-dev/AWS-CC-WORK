@@ -50,11 +50,11 @@ export default function SkillTree({ tracksToShow }) {
     } catch (err) { console.error(err); } finally { setLoading(false); }
   }
 
-  if (loading) return <div style={{ padding: '50px', textAlign: 'center', fontWeight: '900', color: 'black' }}>GENERATING MAP...</div>;
+  if (loading) return <div style={{ padding: '50px', textAlign: 'center', fontWeight: '700', color: 'var(--ink)' }}>GENERATING MAP...</div>;
 
   return (
-    <div style={{ backgroundColor: 'white', padding: '25px', color: 'black', boxSizing: 'border-box' }}>
-      <h2 style={{ marginTop: 0, fontWeight: '900', fontSize: '18px', borderBottom: '4px solid black', paddingBottom: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+    <div style={{ backgroundColor: 'var(--paper)', padding: '25px', color: 'var(--ink)', boxSizing: 'border-box' }}>
+      <h2 style={{ marginTop: 0, fontWeight: '700', fontSize: '18px', borderBottom: '1px solid var(--ep-line)', paddingBottom: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
         <img src="/icons/logo.svg" alt="Cloud" style={{ height: '24px', objectFit: 'contain' }} />
           [ OPEN WORLD SKILLS ]
         </h2>
@@ -70,22 +70,22 @@ export default function SkillTree({ tracksToShow }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px', flexWrap: 'wrap', gap: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <img src={SKILL_ICONS[trackName] || '/icons/logo.svg'} alt={trackName} style={{ width: '28px', height: '28px', objectFit: 'contain' }} />
-                <h3 style={{ margin: 0, fontWeight: '900', fontSize: '16px', textTransform: 'uppercase' }}>{trackName}</h3>
+                <h3 style={{ margin: 0, fontWeight: '700', fontSize: '16px', textTransform: 'uppercase' }}>{trackName}</h3>
               </div>
-              <span style={{ fontWeight: '900', fontSize: '10px', border: '2px solid black', padding: '4px 8px', backgroundColor: '#f0f0f0' }}>UNLOCKED: {unlockedCount}/{skillsInThisTrack.length}</span>
+              <span style={{ fontWeight: '700', fontSize: '10px', border: '1px solid var(--ep-line)', padding: '4px 8px', backgroundColor: 'var(--bg)' }}>UNLOCKED: {unlockedCount}/{skillsInThisTrack.length}</span>
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', padding: '15px', backgroundColor: '#fafafa', border: '2px dashed #ccc' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', padding: '15px', backgroundColor: 'var(--paper)', border: '1.5px dashed var(--line)' }}>
               {skillsInThisTrack.map((skillName) => {
                 const isUnlocked = unlockedSkillNames.has(skillName);
                 return (
                   <div key={skillName} style={{ 
-                    flex: '1 1 90px', minWidth: '90px', border: isUnlocked ? '3px solid black' : '2px dashed #aaa',
-                    backgroundColor: isUnlocked ? '#FF9900' : 'white', padding: '12px 8px', textAlign: 'center',
-                    boxShadow: isUnlocked ? '3px 3px 0px black' : 'none', transform: isUnlocked ? 'translate(-2px, -2px)' : 'none', transition: '0.2s'
+                    flex: '1 1 90px', minWidth: '90px', border: isUnlocked ? '1px solid var(--ep-line)' : '2px dashed #aaa',
+                    backgroundColor: isUnlocked ? '#FF6200' : 'var(--paper)', padding: '12px 8px', textAlign: 'center',
+                    boxShadow: isUnlocked ? 'var(--shadow)' : 'none', transform: isUnlocked ? 'translate(-2px, -2px)' : 'none', transition: '0.2s'
                   }}>
-                    {isUnlocked ? <img src="/icons/check.png" alt="done" style={{ width: '20px', marginBottom: '5px' }} /> : <div style={{ width: '20px', height: '20px', border: '2px solid #ccc', borderRadius: '50%', margin: '0 auto 5px auto' }} />}
-                    <div style={{ fontSize: '9px', fontWeight: '900', textTransform: 'uppercase', color: isUnlocked ? 'black' : '#888', wordWrap: 'break-word' }}>{skillName}</div>
+                    {isUnlocked ? <img src="/icons/check.png" alt="done" style={{ width: '20px', marginBottom: '5px' }} /> : <div style={{ width: '20px', height: '20px', border: '1px solid var(--line)', borderRadius: '50%', margin: '0 auto 5px auto' }} />}
+                    <div style={{ fontSize: '9px', fontWeight: '700', textTransform: 'uppercase', color: isUnlocked ? 'var(--ink)' : '#888', wordWrap: 'break-word' }}>{skillName}</div>
                   </div>
                 );
               })}

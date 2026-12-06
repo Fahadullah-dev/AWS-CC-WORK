@@ -168,16 +168,16 @@ export default function Passport({ onTerminated }) {
 
   const [iMonth, iYear] = getIntakeParts(form.intake);
 
-  if (loading) return <div style={{ textAlign: 'center', padding: '100px', fontWeight: '900', color: 'black' }}>SYNCING IDENTITY SYSTEM...</div>;
+  if (loading) return <div style={{ textAlign: 'center', padding: '100px', fontWeight: '700', color: 'var(--ink)' }}>SYNCING IDENTITY SYSTEM...</div>;
 
   if (isTerminated) {
     return (
-      <div style={{ backgroundColor: '#1a1c21', padding: '40px 20px', color: 'white', textAlign: 'center', border: '4px solid #ff57f6', boxSizing: 'border-box' }}>
-        <h2 style={{ color: '#ff57f6', fontWeight: '900', fontSize: '22px', letterSpacing: '1px', textTransform: 'uppercase' }}>[ ACCESS REVOKED ]</h2>
+      <div style={{ backgroundColor: 'var(--night)', padding: '40px 20px', color: 'white', textAlign: 'center', border: '4px solid #FF4D8B', boxSizing: 'border-box' }}>
+        <h2 style={{ color: '#FF4D8B', fontWeight: '700', fontSize: '22px', letterSpacing: '1px', textTransform: 'uppercase' }}>[ ACCESS REVOKED ]</h2>
         <p style={{ fontWeight: 'bold', lineHeight: '1.6', margin: '20px 0', fontSize: '14px' }}>
           Your builder identity has been permanently deleted from the AWS Student Builder Group registry. 
         </p>
-        <button onClick={async () => { await signOut(); window.location.reload(); }} style={{ padding: '15px 20px', backgroundColor: '#ff57f6', color: 'white', fontWeight: '900', border: 'none', cursor: 'pointer', width: '100%' }}>
+        <button onClick={async () => { await signOut(); window.location.reload(); }} style={{ padding: '15px 20px', backgroundColor: '#FF4D8B', color: 'white', fontWeight: '700', border: 'none', cursor: 'pointer', width: '100%' }}>
           SEVER CONNECTION
         </button>
       </div>
@@ -194,14 +194,14 @@ export default function Passport({ onTerminated }) {
   if (currentLevel >= 20) currentTier = "MASTER";
 
   return (
-    <div style={{ backgroundColor: '#fafafa', position: 'relative', color: 'black', border: '8px solid white', boxSizing: 'border-box' }}>
+    <div style={{ backgroundColor: 'var(--paper)', position: 'relative', color: 'var(--ink)', border: 'none', boxSizing: 'border-box' }}>
       
       {errorPopup && (
         <div style={overlayStyle} onClick={() => setErrorPopup(null)}>
-          <div style={{...popupCardStyle, boxShadow: '12px 12px 0px #ef4444'}} onClick={e => e.stopPropagation()}>
-            <div style={{ ...popupHeaderStyle, backgroundColor: '#ef4444' }}>[ SYSTEM ERROR ]</div>
+          <div style={{...popupCardStyle, boxShadow: 'var(--shadow)'}} onClick={e => e.stopPropagation()}>
+            <div style={{ ...popupHeaderStyle, backgroundColor: '#E5484D' }}>[ SYSTEM ERROR ]</div>
             <div style={popupBodyStyle}>{errorPopup}</div>
-            <button onClick={() => setErrorPopup(null)} style={{...popupBtnStyle, backgroundColor: 'black', color: 'white', width: '100%'}}>ACKNOWLEDGE</button>
+            <button onClick={() => setErrorPopup(null)} style={{...popupBtnStyle, backgroundColor: 'var(--night)', color: 'white', width: '100%'}}>ACKNOWLEDGE</button>
           </div>
         </div>
       )}
@@ -209,14 +209,14 @@ export default function Passport({ onTerminated }) {
       {showDeletePopup && (
         <div style={overlayStyle} onClick={() => setShowDeletePopup(false)}>
           <div style={popupCardStyle} onClick={e => e.stopPropagation()}>
-            <div style={{ ...popupHeaderStyle, backgroundColor: '#ef4444' }}>[ SYSTEM WARNING ]</div>
+            <div style={{ ...popupHeaderStyle, backgroundColor: '#E5484D' }}>[ SYSTEM WARNING ]</div>
             <div style={popupBodyStyle}>
-              <h3 style={{ margin: '0 0 10px 0', color: '#ef4444', fontSize: '18px', fontWeight: '900' }}>CRITICAL ACTION</h3>
+              <h3 style={{ margin: '0 0 10px 0', color: '#E5484D', fontSize: '18px', fontWeight: '700' }}>CRITICAL ACTION</h3>
               <p style={{ margin: 0 }}>You are about to permanently delete your builder identity. <strong>All XP, stamps, and networking data will be lost forever.</strong></p>
             </div>
             <div style={{ display: 'flex' }}>
-              <button onClick={executeDelete} style={{ ...popupBtnStyle, backgroundColor: '#fff', color: 'black', borderRight: '4px solid black' }}>DELETE ACCOUNT</button>
-              <button onClick={() => setShowDeletePopup(false)} style={{ ...popupBtnStyle, backgroundColor: '#ef4444', color: 'white' }}>CANCEL</button>
+              <button onClick={executeDelete} style={{ ...popupBtnStyle, backgroundColor: 'var(--paper)', color: 'var(--ink)', borderRight: '1px solid var(--ep-line)' }}>DELETE ACCOUNT</button>
+              <button onClick={() => setShowDeletePopup(false)} style={{ ...popupBtnStyle, backgroundColor: '#E5484D', color: 'white' }}>CANCEL</button>
             </div>
           </div>
         </div>
@@ -224,7 +224,7 @@ export default function Passport({ onTerminated }) {
 
       {isEditing ? (
          <div style={{ padding: '25px', boxSizing: 'border-box' }}>
-         <h3 style={{ marginTop: 0, fontWeight: '900', fontSize: '18px', borderBottom: '4px solid black', paddingBottom: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+         <h3 style={{ marginTop: 0, fontWeight: '700', fontSize: '18px', borderBottom: '1px solid var(--ep-line)', paddingBottom: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
            <img src="/icons/logo.svg" alt="Cloud" style={{ height: '24px', objectFit: 'contain' }} />
            [ {profile ? 'EDIT IDENTITY' : 'INITIALIZE PASSPORT'} ]
          </h3>
@@ -237,20 +237,20 @@ export default function Passport({ onTerminated }) {
                {IT_MAJORS.map(m => {
                  const isSelected = (form.major || []).includes(m);
                  return (
-                   <div key={m} onClick={() => toggleMajor(m)} style={{ ...pillStyle, backgroundColor: isSelected ? '#ff9900' : '#eee', border: isSelected ? '3px solid black' : '3px solid transparent' }}>{m}</div>
+                   <div key={m} onClick={() => toggleMajor(m)} style={{ ...pillStyle, backgroundColor: isSelected ? '#FF6200' : '#eee', border: isSelected ? '1px solid var(--ep-line)' : '3px solid transparent' }}>{m}</div>
                  );
                })}
-               <div onClick={() => setShowOtherMajors(!showOtherMajors)} style={{ ...pillStyle, backgroundColor: showOtherMajors ? '#3ea1f3' : '#eee', border: '3px solid black', color: showOtherMajors ? 'white' : 'black' }}>
+               <div onClick={() => setShowOtherMajors(!showOtherMajors)} style={{ ...pillStyle, backgroundColor: showOtherMajors ? '#0578FF' : '#eee', border: '1px solid var(--ep-line)', color: showOtherMajors ? 'white' : 'black' }}>
                  {showOtherMajors ? '- HIDE OTHERS' : '+ OTHERS'}
                </div>
              </div>
 
              {showOtherMajors && (
-               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '10px', padding: '12px', border: '3px dashed #ccc', backgroundColor: '#fafafa' }}>
+               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '10px', padding: '12px', border: '1.5px dashed var(--line)', backgroundColor: 'var(--paper)' }}>
                  {NON_IT_MAJORS.map(m => {
                    const isSelected = (form.major || []).includes(m);
                    return (
-                     <div key={m} onClick={() => toggleMajor(m)} style={{ ...pillStyle, backgroundColor: isSelected ? '#ff9900' : '#eee', border: isSelected ? '3px solid black' : '3px solid transparent' }}>{m}</div>
+                     <div key={m} onClick={() => toggleMajor(m)} style={{ ...pillStyle, backgroundColor: isSelected ? '#FF6200' : '#eee', border: isSelected ? '1px solid var(--ep-line)' : '3px solid transparent' }}>{m}</div>
                    );
                  })}
                </div>
@@ -272,11 +272,11 @@ export default function Passport({ onTerminated }) {
              </div>
            </div>
            
-           <div style={{ border: '3px solid black', padding: '15px', backgroundColor: '#f9f9f9' }}>
+           <div style={{ border: '1px solid var(--ep-line)', padding: '15px', backgroundColor: 'var(--paper)' }}>
              <label style={editLabel}>SELECT PROFILE PICTURE</label>
              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '8px', marginBottom: '15px' }}>
                {AVATAR_PRESETS.map(url => ( 
-                 <img key={url} src={url} onClick={() => setForm({...form, avatar_url: url})} style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', border: form.avatar_url === url ? '4px solid #3ea1f3' : '2px solid black', cursor: 'pointer', backgroundColor: 'white' }} /> 
+                 <img key={url} src={url} onClick={() => setForm({...form, avatar_url: url})} style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', border: form.avatar_url === url ? '4px solid #0578FF' : '1px solid var(--ep-line)', cursor: 'pointer', backgroundColor: 'var(--paper)' }} /> 
                ))}
              </div>
              <div style={{ textAlign: 'center' }}>
@@ -289,37 +289,37 @@ export default function Passport({ onTerminated }) {
            </div>
            
            <div style={{ display: 'flex', gap: '10px' }}>
-             <button type="submit" style={{ ...protoBtn, backgroundColor: '#3ea1f3', color: 'white', flex: 2 }}>{profile ? 'SAVE IDENTITY' : 'CREATE PASSPORT'}</button>
-             {profile && <button type="button" onClick={() => setIsEditing(false)} style={{ ...protoBtn, backgroundColor: 'white', flex: 1 }}>CANCEL</button>}
+             <button type="submit" style={{ ...protoBtn, backgroundColor: '#0578FF', color: 'white', flex: 2 }}>{profile ? 'SAVE IDENTITY' : 'CREATE PASSPORT'}</button>
+             {profile && <button type="button" onClick={() => setIsEditing(false)} style={{ ...protoBtn, backgroundColor: 'var(--paper)', flex: 1 }}>CANCEL</button>}
            </div>
          </form>
        </div>
       ) : (
         <>
-          <div style={{ backgroundColor: '#1a1c21', padding: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', borderBottom: '4px solid #ff9900' }}>
+          <div style={{ backgroundColor: 'var(--night)', padding: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', borderBottom: '4px solid #FF6200' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <img src="/icons/logo.svg" style={{ height: '20px', objectFit: 'contain' }} alt="Logo" />
-              <h2 style={{ color: 'white', margin: 0, fontSize: '14px', fontWeight: '900', letterSpacing: '1px', textTransform: 'uppercase' }}>OFFICIAL BUILDER ID</h2>
+              <h2 style={{ color: 'white', margin: 0, fontSize: '14px', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase' }}>OFFICIAL BUILDER ID</h2>
             </div>
             <div style={{ display: 'flex', gap: '8px' }}>
-              <button onClick={() => setIsEditing(true)} style={{...miniBtnStyle, backgroundColor: '#3ea1f3', border: '2px solid white'}}>EDIT PROFILE</button>
-              <button onClick={() => setShowDeletePopup(true)} style={{ ...miniBtnStyle, backgroundColor: '#ef4444', border: '2px solid white' }}>DELETE IDENTITY</button>
+              <button onClick={() => setIsEditing(true)} style={{...miniBtnStyle, backgroundColor: '#0578FF', border: '2px solid white'}}>EDIT PROFILE</button>
+              <button onClick={() => setShowDeletePopup(true)} style={{ ...miniBtnStyle, backgroundColor: '#E5484D', border: '2px solid white' }}>DELETE IDENTITY</button>
             </div>
           </div>
           
           <div style={{ padding: '20px', boxSizing: 'border-box' }}>
             <div style={{ display: 'flex', gap: '15px', marginBottom: '25px', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <div style={{ border: '4px solid black', padding: '6px', backgroundColor: 'white', boxShadow: '4px 4px 0px #3ea1f3', position: 'relative', minWidth: '100px' }}>
-                <img src={profile?.avatar_url || '/icons/speaker.svg'} style={{ width: '100px', height: '100px', display: 'block', backgroundColor: 'white', objectFit: 'cover' }} alt="Avatar" />
+              <div style={{ border: '1px solid var(--ep-line)', padding: '6px', backgroundColor: 'var(--paper)', boxShadow: 'var(--shadow)', position: 'relative', minWidth: '100px' }}>
+                <img src={profile?.avatar_url || '/icons/speaker.svg'} style={{ width: '100px', height: '100px', display: 'block', backgroundColor: 'var(--paper)', objectFit: 'cover' }} alt="Avatar" />
                 <div style={screwStyle({top: '4px', left: '4px'})}></div><div style={screwStyle({top: '4px', right: '4px'})}></div><div style={screwStyle({bottom: '4px', left: '4px'})}></div><div style={screwStyle({bottom: '4px', right: '4px'})}></div>
               </div>
               
               <div style={{ flex: 1, textAlign: 'left', minWidth: '150px' }}>
-                <h1 style={{ margin: '0 0 10px 0', fontSize: '26px', fontWeight: '900', color: 'black', textTransform: 'uppercase', lineHeight: '1', wordWrap: 'break-word' }}>{profile?.full_name}</h1>
+                <h1 style={{ margin: '0 0 10px 0', fontSize: '26px', fontWeight: '700', color: 'var(--ink)', textTransform: 'uppercase', lineHeight: '1', wordWrap: 'break-word' }}>{profile?.full_name}</h1>
                 
-                <div style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', backgroundColor: 'black', color: 'white', padding: '6px 12px', fontWeight: '900', fontSize: '12px', border: '2px solid #00e87f' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', backgroundColor: 'var(--night)', color: 'white', padding: '6px 12px', fontWeight: '700', fontSize: '12px', border: '2px solid #3FBF2A' }}>
                   <img src={TIER_ICONS[currentTier]} alt={currentTier} style={{ width: '18px', height: '18px', objectFit: 'contain' }} />
-                  <span style={{ color: '#00e87f' }}>{currentTier}</span>
+                  <span style={{ color: '#3FBF2A' }}>{currentTier}</span>
                   <span style={{ color: 'white' }}>• LVL {currentLevel}</span>
                 </div>
               </div>
@@ -332,19 +332,19 @@ export default function Passport({ onTerminated }) {
               <div style={dataBoxStyle}><label style={dataLabelStyle}>JOIN DATE</label><div style={dataValStyle}>{profile?.createdAt ? new Date(profile.createdAt).toLocaleDateString() : '04/27/2026'}</div></div>
             </div>
 
-            <div style={{ border: '3px solid black', padding: '15px', backgroundColor: 'white', boxShadow: '4px 4px 0px #ccc' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontWeight: '900', fontSize: '11px', flexWrap: 'wrap' }}>
-                <span style={{ color: '#9b68f6' }}>&gt; XP STRENGTH (LVL {currentLevel})</span>
+            <div style={{ border: '1px solid var(--ep-line)', padding: '15px', backgroundColor: 'var(--paper)', boxShadow: 'var(--shadow)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontWeight: '700', fontSize: '11px', flexWrap: 'wrap' }}>
+                <span style={{ color: '#B052FF' }}>&gt; XP STRENGTH (LVL {currentLevel})</span>
                 <span>{xpTowardsNextLevel} / 200 PT</span>
               </div>
-              <div style={{ width: '100%', height: '20px', border: '3px solid black', backgroundColor: '#eee', overflow: 'hidden' }}>
-                <div style={{ width: `${(xpTowardsNextLevel / 200) * 100}%`, height: '100%', backgroundColor: '#ff9900', backgroundImage: 'linear-gradient(45deg, rgba(255,255,255,0.2) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.2) 75%, transparent 75%, transparent)', backgroundSize: '15px 15px' }}></div>
+              <div style={{ width: '100%', height: '20px', border: '1px solid var(--ep-line)', backgroundColor: 'var(--bg)', overflow: 'hidden' }}>
+                <div style={{ width: `${(xpTowardsNextLevel / 200) * 100}%`, height: '100%', backgroundColor: '#FF6200', backgroundImage: 'linear-gradient(45deg, rgba(255,255,255,0.2) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.2) 75%, transparent 75%, transparent)', backgroundSize: '15px 15px' }}></div>
               </div>
             </div>
             
             <div style={{ marginTop: '25px', width: '100%', height: '30px', backgroundImage: 'repeating-linear-gradient(90deg, black, black 2px, transparent 2px, transparent 4px, black 4px, black 5px, transparent 5px, transparent 8px, black 8px, black 12px, transparent 12px, transparent 15px)', opacity: 0.8 }}></div>
-            <div style={{ textAlign: 'center', fontSize: '10px', fontWeight: '900', letterSpacing: '8px', marginTop: '5px', wordWrap: 'break-word' }}>{profile?.id?.split('-')[0].toUpperCase()}</div>
-            <div style={{ textAlign: 'center', marginTop: '15px', fontSize: '9px', fontWeight: '900', color: '#888', letterSpacing: '1px' }}>PROPERTY OF AWS STUDENT BUILDER GROUP</div>
+            <div style={{ textAlign: 'center', fontSize: '10px', fontWeight: '700', letterSpacing: '8px', marginTop: '5px', wordWrap: 'break-word' }}>{profile?.id?.split('-')[0].toUpperCase()}</div>
+            <div style={{ textAlign: 'center', marginTop: '15px', fontSize: '9px', fontWeight: '700', color: 'var(--muted)', letterSpacing: '1px' }}>PROPERTY OF AWS STUDENT BUILDER GROUP</div>
           </div>
         </>
       )}
@@ -352,22 +352,22 @@ export default function Passport({ onTerminated }) {
   );
 }
 
-const screwStyle = (pos) => ({ position: 'absolute', ...pos, width: '4px', height: '4px', background: 'black', borderRadius: '50%' });
+const screwStyle = (pos) => ({ position: 'absolute', ...pos, width: '4px', height: '4px', background: 'var(--night)', borderRadius: '50%' });
 
-const dataBoxStyle = { border: '3px solid black', padding: '12px', backgroundColor: 'white', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'center' };
-const dataLabelStyle = { fontSize: '9px', fontWeight: '900', color: '#888', display: 'block', marginBottom: '6px', borderBottom: '2px solid #eee', paddingBottom: '4px' };
-const dataValStyle = { fontSize: '12px', fontWeight: '900', color: 'black', wordWrap: 'break-word' };
+const dataBoxStyle = { border: '1px solid var(--ep-line)', padding: '12px', backgroundColor: 'var(--paper)', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'center' };
+const dataLabelStyle = { fontSize: '9px', fontWeight: '700', color: 'var(--muted)', display: 'block', marginBottom: '6px', borderBottom: '1px solid var(--line)', paddingBottom: '4px' };
+const dataValStyle = { fontSize: '12px', fontWeight: '700', color: 'var(--ink)', wordWrap: 'break-word' };
 
-const miniBtnStyle = { backgroundColor: 'transparent', color: 'white', padding: '6px 10px', fontSize: '10px', fontWeight: '900', cursor: 'pointer' };
-const editLabel = { display: 'block', fontSize: '11px', fontWeight: '900', color: 'black', marginBottom: '8px' };
-const editInput = { width: '100%', padding: '12px', border: '3px solid black', color: 'black', fontWeight: '900', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box' };
-const pillStyle = { padding: '8px 14px', border: '3px solid black', fontSize: '11px', fontWeight: '900', cursor: 'pointer', color: 'black' };
-const protoBtn = { padding: '14px', border: '4px solid black', fontWeight: '900', cursor: 'pointer', boxShadow: '4px 4px 0px black', color: 'black', width: '100%' };
-const uploadBtnStyle = { cursor: 'pointer', border: '3px solid black', backgroundColor: '#eee', color: 'black', padding: '10px 15px', fontWeight: '900', fontSize: '11px', boxShadow: '4px 4px 0px black', display: 'inline-block' };
+const miniBtnStyle = { backgroundColor: 'transparent', color: 'white', padding: '6px 10px', fontSize: '10px', fontWeight: '700', cursor: 'pointer' };
+const editLabel = { display: 'block', fontSize: '11px', fontWeight: '700', color: 'var(--ink)', marginBottom: '8px' };
+const editInput = { width: '100%', padding: '12px', border: '1px solid var(--ep-line)', color: 'var(--ink)', fontWeight: '700', outline: 'none', backgroundColor: 'var(--paper)', boxSizing: 'border-box' };
+const pillStyle = { padding: '8px 14px', border: '1px solid var(--ep-line)', fontSize: '11px', fontWeight: '700', cursor: 'pointer', color: 'var(--ink)' };
+const protoBtn = { padding: '14px', border: '1px solid var(--ep-line)', fontWeight: '700', cursor: 'pointer', boxShadow: 'var(--shadow)', color: 'var(--ink)', width: '100%' };
+const uploadBtnStyle = { cursor: 'pointer', border: '1px solid var(--ep-line)', backgroundColor: 'var(--bg)', color: 'var(--ink)', padding: '10px 15px', fontWeight: '700', fontSize: '11px', boxShadow: 'var(--shadow)', display: 'inline-block' };
 
 const overlayStyle = { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.85)', zIndex: 9999, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px' };
-const popupCardStyle = { backgroundColor: 'white', border: '4px solid black', boxShadow: '12px 12px 0px #ef4444', width: '100%', maxWidth: '400px', textAlign: 'center', overflow: 'hidden' };
-const popupHeaderStyle = { color: 'white', padding: '15px', borderBottom: '4px solid black', fontWeight: '900', fontSize: '16px', letterSpacing: '2px' };
+const popupCardStyle = { backgroundColor: 'var(--paper)', border: '1px solid var(--ep-line)', boxShadow: 'var(--shadow)', width: '100%', maxWidth: '400px', textAlign: 'center', overflow: 'hidden' };
+const popupHeaderStyle = { color: 'white', padding: '15px', borderBottom: '1px solid var(--ep-line)', fontWeight: '700', fontSize: '16px', letterSpacing: '2px' };
 
-const popupBodyStyle = { padding: '20px', fontWeight: 'bold', fontSize: '13px', color: 'black', lineHeight: '1.5' }; 
-const popupBtnStyle = { flex: 1, padding: '15px', fontWeight: '900', border: 'none', borderTop: '4px solid black', cursor: 'pointer', fontSize: '14px', letterSpacing: '1px' };
+const popupBodyStyle = { padding: '20px', fontWeight: 'bold', fontSize: '13px', color: 'var(--ink)', lineHeight: '1.5' }; 
+const popupBtnStyle = { flex: 1, padding: '15px', fontWeight: '700', border: 'none', borderTop: '1px solid var(--ep-line)', cursor: 'pointer', fontSize: '14px', letterSpacing: '1px' };

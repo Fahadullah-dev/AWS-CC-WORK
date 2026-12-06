@@ -10,6 +10,7 @@ import SkillTree from './SkillTree';
 import Community from './Community';
 import Admin from './Admin';
 import Archive from './Archive';
+import EpShell from '../components/EpShell';
 
 const CUSTOM_GET_USER = `
   query GetUser($id: ID!) {
@@ -46,55 +47,31 @@ export default function Dashboard({ user }) {
   if (isGroupLeader) return <Admin user={user} />;
 
   let pages = [
-    { id: 'profile', label: 'IDENTITY', component: <Passport user={user} onTerminated={() => setIsTerminated(true)} />, color: '#9b68f6' },
-    { id: 'network', label: 'NETWORK', component: <Community />, color: '#3ea1f3' },
-    { id: 'guide', label: 'GUIDE', component: <Guide />, color: '#00e87f' },
-    { id: 'scanner', label: 'SCANNER', component: <Checkin user={user} />, color: '#ff9900' },
-    { id: 'stamps', label: 'STAMPS', component: <Stamps user={user} />, color: '#ff57f6' },
-    { id: 'skills', label: 'SKILLS', component: <SkillTree tracksToShow={['Compute', 'Networking', 'Security', 'AI/ML', 'General']} />, color: '#3ea1f3' }
+    { id: 'profile', label: 'Identity', component: <Passport user={user} onTerminated={() => setIsTerminated(true)} />, color: '#B052FF' },
+    { id: 'network', label: 'Network', component: <Community />, color: '#0578FF' },
+    { id: 'guide', label: 'Guide', component: <Guide />, color: '#6EE750' },
+    { id: 'scanner', label: 'Scanner', component: <Checkin user={user} />, color: '#FF6200' },
+    { id: 'stamps', label: 'Stamps', component: <Stamps user={user} />, color: '#FF4D8B' },
+    { id: 'skills', label: 'Skills', component: <SkillTree tracksToShow={['Compute', 'Networking', 'Security', 'AI/ML', 'General']} />, color: '#0578FF' }
   ];
 
   if (hasArchives) {
-    pages.push({ id: 'archive', label: 'ARCHIVE', component: <Archive />, color: '#666' });
+    pages.push({ id: 'archive', label: 'Archive', component: <Archive />, color: '#9CA5B8' });
   }
 
-  return (
-    <div style={{ 
-      minHeight: '100vh', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center',
-      padding: '5% 15px', backgroundColor: '#1a1c21', fontFamily: '"Courier New", Courier, monospace', color: 'white', boxSizing: 'border-box',
-      backgroundImage: `url("/icons/background.png")`, 
-      backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', backgroundAttachment: 'fixed'
-    }}>
-      
-      <img src="/icons/logo2.png" alt="AWS Student Builder Group" style={{ height: '90px', marginBottom: '25px', objectFit: 'contain', maxWidth: '100%' }} />
+  const active = isTerminated ? 0 : currentIndex;
 
-      {!isTerminated && (
-        <div style={{ display: 'flex', gap: '8px', marginBottom: '20px', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '800px', width: '100%' }}>
-          {pages.map((p, i) => (
-            <button key={p.id} onClick={() => setCurrentIndex(i)}
-              style={{ 
-                padding: '8px 12px', border: '2px solid white', 
-                backgroundColor: currentIndex === i ? p.color : 'white', 
-                color: currentIndex === i ? 'white' : 'black', 
-                boxShadow: currentIndex === i ? 'none' : `3px 3px 0px ${p.color}`, 
-                fontWeight: '900', cursor: 'pointer', fontSize: '11px', 
-                transform: currentIndex === i ? 'translate(2px, 2px)' : 'none' 
-              }}>
-              {p.label}
-            </button>
-          ))}
-          <button onClick={() => navigate('/home')} style={{ padding: '8px 12px', border: '2px solid white', backgroundColor: 'black', color: 'white', fontWeight: '900', boxShadow: '3px 3px 0px white', cursor: 'pointer', fontSize: '11px' }}>
-            BACK TO WEBSITE
-          </button>
-          <button onClick={async () => { await signOut(); window.location.reload(); }} style={{ padding: '8px 12px', border: '2px solid white', backgroundColor: '#ef4444', color: 'white', fontWeight: '900', boxShadow: '3px 3px 0px white', cursor: 'pointer', fontSize: '11px' }}>
-            LOGOUT
-          </button>
-        </div>
-      )}
-      
-      <div style={{ width: '100%', maxWidth: '650px', backgroundColor: 'white', border: '4px solid white', boxShadow: '8px 8px 0px black', overflow: 'hidden', color: 'black', boxSizing: 'border-box' }}>
-        {isTerminated ? pages[0].component : pages[currentIndex].component}
-      </div>
-    </div>
+  return (
+    <EpShell
+      tabs={isTerminated ? [] : pages}
+      active={active}
+      onSelect={setCurrentIndex}
+      actions={isTerminated ? [] : [
+        { label: 'Back to website', onClick: () => navigate('/home') },
+        { label: 'Log out', kind: 'danger', onClick: async () => { await signOut(); window.location.reload(); } },
+      ]}
+    >
+      {pages[active].component}
+    </EpShell>
   );
 }

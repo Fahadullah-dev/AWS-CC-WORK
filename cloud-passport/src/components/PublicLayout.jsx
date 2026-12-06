@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { useTheme } from '../hooks/useTheme'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import SpaceBlocks from './sbg/SpaceBlocks'
@@ -14,24 +15,9 @@ const TITLES = {
   '/passport-gateway': 'Builder Passport · AWS SBG Murdoch Dubai',
 }
 
-const initialTheme = () => {
-  try {
-    const saved = localStorage.getItem('sbg-theme')
-    if (saved === 'dark' || saved === 'light') return saved
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  } catch {
-    return 'light'
-  }
-}
-
 export default function PublicLayout() {
   const { pathname } = useLocation()
-  const [theme, setTheme] = useState(initialTheme)
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
-    try { localStorage.setItem('sbg-theme', next) } catch { /* storage unavailable */ }
-  }
+  const { theme, toggleTheme, themeClass } = useTheme()
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -39,7 +25,7 @@ export default function PublicLayout() {
   }, [pathname])
 
   return (
-    <div className={`sbg${theme === 'dark' ? ' is-dark' : ''}`}>
+    <div className={`sbg${themeClass}`}>
       <SpaceBlocks />
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main className="sbg-main">
