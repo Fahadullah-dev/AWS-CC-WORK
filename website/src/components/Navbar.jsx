@@ -217,10 +217,10 @@ export default function Navbar() {
             to="/"
             id="navbar-logo-target"
             style={s.logo}
-            aria-label="AWS Cloud Club home"
+            aria-label="AWS SBG home"
           >
             <img
-              src="/aws-sbg-logo.png"
+              src="/sbg-mark.svg"
               width={22}
               height={22}
               alt=""

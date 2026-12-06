@@ -2,10 +2,10 @@ import { useEffect, useRef } from "react";
 import anime from "../utils/anime";
 
 const PIXELS = [
-  { top: "30%", left: "18%", color: "#FF6B2B" },
-  { top: "25%", right: "20%", color: "#3D2C8D" },
-  { top: "65%", left: "22%", color: "#3D2C8D" },
-  { top: "68%", right: "18%", color: "#FF6B2B" },
+  { top: "30%", left: "18%", color: "#FF6200" },
+  { top: "25%", right: "20%", color: "#580E98" },
+  { top: "65%", left: "22%", color: "#580E98" },
+  { top: "68%", right: "18%", color: "#FF6200" },
 ];
 
 export default function SplashScreen({ onComplete }) {
@@ -177,7 +177,7 @@ export default function SplashScreen({ onComplete }) {
           display: "flex",
           alignItems: "baseline",
           gap: 0,
-          fontFamily: '"Space Grotesk", sans-serif',
+          fontFamily: '"Amazon Ember Display", "Helvetica Neue", Arial, sans-serif',
           fontWeight: 900,
           fontSize: isMobile ? "32px" : "48px",
           letterSpacing: "0.05em",
@@ -191,7 +191,7 @@ export default function SplashScreen({ onComplete }) {
         <span ref={logoSbgRef} style={{ color: "#FFFFFF", opacity: 0 }}>
           SBG
         </span>
-        <span ref={logoDxbRef} style={{ color: "#FF6B2B", opacity: 0 }}>
+        <span ref={logoDxbRef} style={{ color: "#FF6200", opacity: 0 }}>
           .DXB
         </span>
       </div>
@@ -199,7 +199,7 @@ export default function SplashScreen({ onComplete }) {
       <p
         ref={taglineRef}
         style={{
-          fontFamily: '"IBM Plex Mono", monospace',
+          fontFamily: '"Amazon Ember Duospace", ui-monospace, monospace',
           fontSize: "13px",
           color: "#6B6B6B",
           letterSpacing: "0.15em",
@@ -226,7 +226,7 @@ export default function SplashScreen({ onComplete }) {
           style={{
             height: "100%",
             width: "0%",
-            background: "#FF6B2B",
+            background: "#FF6200",
           }}
         />
       </div>

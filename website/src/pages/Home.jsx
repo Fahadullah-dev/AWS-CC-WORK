@@ -341,7 +341,7 @@ export default function Home() {
       backgroundImage: "none",
     },
     termBar: {
-      background: "#0D0D1A",
+      background: "#0B0B0B",
       padding: "10px 16px",
       display: "flex",
       alignItems: "center",

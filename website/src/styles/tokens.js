@@ -1,20 +1,23 @@
 export const COLORS = {
   bg:          '#F5F4EF',
-  bgDark:      '#1A1A2E',
-  purple:      '#3D2C8D',
-  purpleLight: '#6C5CE7',
-  orange:      '#FF6B2B',
-  blue:        '#4A90D9',
+  bgDark:      '#000000',
+  purple:      '#580E98',
+  purpleLight: '#B052FF',
+  orange:      '#FF6200',
+  blue:        '#0578FF',
   white:       '#FFFFFF',
   black:       '#111111',
   border:      '#111111',
   muted:       '#6B6B6B',
   skeleton:    '#E0DED8',
+  green:       '#6EE750',
+  pink:        '#FF4D8B',
+  navy:        '#013357',
 }
 
 export const FONTS = {
-  heading: "'Space Grotesk', sans-serif",
-  mono:    "'IBM Plex Mono', monospace",
+  heading: "'Amazon Ember Display', 'Helvetica Neue', Arial, sans-serif",
+  mono:    "'Amazon Ember Duospace', ui-monospace, monospace",
 }
 
 export const WEIGHT = {

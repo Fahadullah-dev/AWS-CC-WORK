@@ -59,7 +59,7 @@ function ServerRackIllustration() {
   return (
     <div
       style={{
-        background: "#0D0D1A",
+        background: "#0B0B0B",
         border: `2px solid ${COLORS.black}`,
         padding: "12px",
         minWidth: "160px",
@@ -372,7 +372,7 @@ export default function Events() {
       overflow: "hidden",
     },
     raidVisual: {
-      background: "#1A1A2E",
+      background: "#000000",
       padding: "24px",
       display: "flex",
       flexDirection: "column",

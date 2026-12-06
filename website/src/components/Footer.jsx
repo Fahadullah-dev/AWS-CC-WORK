@@ -167,7 +167,7 @@ export default function Footer() {
         <div data-footer-col>
           <Link to="/" style={s.logo}>
             <img
-              src="/aws-sbg-logo.png"
+              src="/sbg-mark.svg"
               width={22}
               height={22}
               alt=""

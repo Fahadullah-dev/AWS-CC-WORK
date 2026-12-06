@@ -232,8 +232,8 @@ export default function Contact() {
               PING THE{' '}
               <span
                 style={{
-                  color: '#4A90D9',
-                  border: '2px solid #4A90D9',
+                  color: '#0578FF',
+                  border: '2px solid #0578FF',
                   padding: '2px 12px',
                   display: 'inline-block',
                 }}
@@ -339,7 +339,7 @@ export default function Contact() {
               left: '-6px',
               width: '12px',
               height: '12px',
-              background: '#4A90D9',
+              background: '#0578FF',
             }} />
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '0' }}>
@@ -567,12 +567,12 @@ export default function Contact() {
               boxSizing: 'border-box',
             }}>
               <svg width="32" height="24" viewBox="0 0 32 24">
-                <rect x="0" y="0" width="32" height="24" fill="none" stroke="#FF6B2B" strokeWidth="2" />
-                <rect x="0" y="0" width="14" height="10" fill="#FF6B2B" opacity="0.3" />
-                <rect x="18" y="0" width="14" height="10" fill="#FF6B2B" opacity="0.3" />
-                <rect x="12" y="6" width="8" height="6" fill="#FF6B2B" />
-                <rect x="0" y="0" width="2" height="24" fill="#FF6B2B" opacity="0.4" />
-                <rect x="30" y="0" width="2" height="24" fill="#FF6B2B" opacity="0.4" />
+                <rect x="0" y="0" width="32" height="24" fill="none" stroke="#FF6200" strokeWidth="2" />
+                <rect x="0" y="0" width="14" height="10" fill="#FF6200" opacity="0.3" />
+                <rect x="18" y="0" width="14" height="10" fill="#FF6200" opacity="0.3" />
+                <rect x="12" y="6" width="8" height="6" fill="#FF6200" />
+                <rect x="0" y="0" width="2" height="24" fill="#FF6200" opacity="0.4" />
+                <rect x="30" y="0" width="2" height="24" fill="#FF6200" opacity="0.4" />
               </svg>
             </div>
 

@@ -2,9 +2,9 @@ import { useEffect, useRef } from "react";
 import anime from "../utils/anime";
 
 const LOADER_PIXELS = [
-  { top: "42%", left: "44%", color: "#FF6B2B" },
-  { top: "44%", left: "56%", color: "#3D2C8D" },
-  { top: "56%", left: "46%", color: "#3D2C8D" },
+  { top: "42%", left: "44%", color: "#FF6200" },
+  { top: "44%", left: "56%", color: "#580E98" },
+  { top: "56%", left: "46%", color: "#580E98" },
 ];
 
 export default function PageLoader() {
@@ -121,7 +121,7 @@ export default function PageLoader() {
 
       <img
         ref={iconRef}
-        src="/aws-sbg-logo.png"
+        src="/sbg-mark.svg"
         width={40}
         height={40}
         alt=""
@@ -131,7 +131,7 @@ export default function PageLoader() {
       <div
         ref={textRef}
         style={{
-          fontFamily: '"Space Grotesk", sans-serif',
+          fontFamily: '"Amazon Ember Display", "Helvetica Neue", Arial, sans-serif',
           fontWeight: 900,
           fontSize: "20px",
           lineHeight: 1,
@@ -139,7 +139,7 @@ export default function PageLoader() {
         }}
       >
         <span style={{ color: "#FFFFFF" }}>AWS SBG</span>
-        <span style={{ color: "#FF6B2B" }}>X MURDOCH</span>
+        <span style={{ color: "#FF6200" }}>X MURDOCH</span>
       </div>
 
       <div
@@ -153,7 +153,7 @@ export default function PageLoader() {
       >
         <div
           ref={barFillRef}
-          style={{ height: "100%", width: "0%", background: "#FF6B2B" }}
+          style={{ height: "100%", width: "0%", background: "#FF6200" }}
         />
       </div>
     </div>
