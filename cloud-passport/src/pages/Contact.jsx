@@ -89,7 +89,6 @@ export default function Contact() {
             </div>
             <ul className="sbg-list sbg-reveal">
               <li><span className="sbg-muted">Location</span><span style={{ textAlign: 'right' }}>Murdoch University Dubai,<br />Dubai Knowledge Park, Block 18</span></li>
-              <li><span className="sbg-muted">Meeting spot</span><span style={{ textAlign: 'right' }}>IT Lab 3 (check events for times)</span></li>
               <li><span className="sbg-muted">Email</span><a href={`mailto:${LINKS.email}`} className="sbg-accent" style={{ wordBreak: 'break-all', textAlign: 'right' }}>{LINKS.email}</a></li>
               <li><span className="sbg-muted">Response time</span><span>Within 48 hours</span></li>
               <li><span className="sbg-muted">Availability</span><span>Mon – Fri · 9AM – 6PM GST</span></li>

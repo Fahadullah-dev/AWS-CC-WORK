@@ -461,10 +461,10 @@ a.sbg-card:hover, .sbg .sbg-card:hover { transform: translateY(-4px); box-shadow
 .sbg-terminal__body p.sbg-accent::before { content: '→'; background: var(--t-orange); color: var(--orange); }
 .sbg-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
 @media (max-width: 900px) { .sbg-split { grid-template-columns: 1fr; } }
-.sbg-list { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 6px 22px; }
+.sbg .sbg-list { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 6px 22px; }
 .sbg-list li { padding: 15px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
 .sbg-list li:last-child { border-bottom: 0; }
-.sbg-step .sbg-list { padding: 0; border: 0; }
+.sbg .sbg-step .sbg-list { padding: 0; border: 0; }
 
 /* scroll reveal */
 .sbg-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
