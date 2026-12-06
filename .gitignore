@@ -21,3 +21,6 @@ amplifytools.xcconfig
 .secret-*
 **.sample
 #amplify-do-not-edit-end
+
+# macOS
+.DS_Store
