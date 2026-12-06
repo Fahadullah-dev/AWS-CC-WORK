@@ -3,6 +3,7 @@ import { Html5Qrcode } from 'html5-qrcode';
 import { generateClient } from 'aws-amplify/api';
 import { createAttendance, updateUser } from '../graphql/mutations';
 import { getEvent, getUser, listAttendances } from '../graphql/queries';
+import { listAll } from '../utils/listAll';
 
 const CUSTOM_GET_USER = `
   query GetUser($id: ID!) {
@@ -78,12 +79,11 @@ export default function Checkin({ user }) {
 
       setScanStatus("SYNCING WITH DATABASE...");
 
-      const attendanceCheck = await client.graphql({
-        query: listAttendances,
-        variables: { filter: { userID: { eq: userId }, eventID: { eq: data.eventId } } }
+      const alreadyClaimed = await listAll(client, listAttendances, 'listAttendances', {
+        filter: { userID: { eq: userId }, eventID: { eq: data.eventId } }
       });
 
-      if (attendanceCheck.data.listAttendances.items.length > 0) {
+      if (alreadyClaimed.length > 0) {
         setScanStatus("ERROR: REWARD ALREADY CLAIMED");
         return;
       }

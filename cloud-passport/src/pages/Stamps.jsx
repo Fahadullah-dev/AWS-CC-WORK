@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { generateClient } from 'aws-amplify/api';
 import { getCurrentUser } from 'aws-amplify/auth';
 import { listEvents, listAttendances } from '../graphql/queries';
+import { listAll } from '../utils/listAll';
 
 export default function Stamps() {
   const [stamps, setStamps] = useState([]);
@@ -13,13 +14,10 @@ export default function Stamps() {
       try {
         const client = generateClient();
         const { userId } = await getCurrentUser();
-        const [eRes, aRes] = await Promise.all([
-          client.graphql({ query: listEvents }),
-          client.graphql({ query: listAttendances, variables: { filter: { userID: { eq: userId } } } })
+        const [allEvents, myAtts] = await Promise.all([
+          listAll(client, listEvents, 'listEvents'),
+          listAll(client, listAttendances, 'listAttendances', { filter: { userID: { eq: userId } } })
         ]);
-        
-        const allEvents = eRes.data.listEvents.items || [];
-        const myAtts = aRes.data.listAttendances.items || [];
 
         const merged = allEvents.map(event => {
           const att = myAtts.find(a => a.eventID === event.id);

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { generateClient } from 'aws-amplify/api';
 import { getCurrentUser } from 'aws-amplify/auth';
 import { listEvents, listAttendances } from '../graphql/queries';
+import { listAll } from '../utils/listAll';
 
 const SKILL_ICONS = { Compute: '/icons/compute.png', Networking: '/icons/network.png', Security: '/icons/security.png', 'AI/ML': '/icons/ai.png', General: '/brand/sbg-checker.png' };
 
@@ -17,13 +18,10 @@ export default function SkillTree({ tracksToShow }) {
       const client = generateClient();
       const { userId } = await getCurrentUser();
       
-      const [eventsRes, attRes] = await Promise.all([
-        client.graphql({ query: listEvents }),
-        client.graphql({ query: listAttendances, variables: { filter: { userID: { eq: userId } } } })
+      const [allEvents, myAttendances] = await Promise.all([
+        listAll(client, listEvents, 'listEvents'),
+        listAll(client, listAttendances, 'listAttendances', { filter: { userID: { eq: userId } } })
       ]);
-
-      const allEvents = eventsRes.data.listEvents.items || [];
-      const myAttendances = attRes.data.listAttendances.items || [];
 
       // Build the Open World Map
       const dynamicMap = { Compute: [], Networking: [], Security: [], 'AI/ML': [], General: [] };

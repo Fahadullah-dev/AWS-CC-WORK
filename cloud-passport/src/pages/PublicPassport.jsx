@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { generateClient } from 'aws-amplify/api';
 import { listUsers, listAttendances, listEvents } from '../graphql/queries';
+import { listAll } from '../utils/listAll';
 
 const TIER_ICONS = { EXPLORER: '/icons/explorer.svg', BUILDER: '/icons/builder.svg', ARCHITECT: '/icons/architect.svg', MASTER: '/icons/master.svg' };
 
@@ -16,13 +17,14 @@ export default function PublicPassport() {
   async function loadPublicData() {
     try {
       const client = generateClient();
-      const userRes = await client.graphql({ query: listUsers, variables: { filter: { public_slug: { eq: slug } } } });
-      const userData = userRes.data.listUsers.items[0];
+      const matches = await listAll(client, listUsers, 'listUsers', { filter: { public_slug: { eq: slug } } });
+      const userData = matches[0];
       if (!userData) { setLoading(false); return; }
       setProfile(userData);
-      const [attRes, eventsRes] = await Promise.all([ client.graphql({ query: listAttendances, variables: { filter: { userID: { eq: userData.id } } } }), client.graphql({ query: listEvents }) ]);
-      const myAtt = attRes.data.listAttendances.items;
-      const allEvents = eventsRes.data.listEvents.items;
+      const [myAtt, allEvents] = await Promise.all([
+        listAll(client, listAttendances, 'listAttendances', { filter: { userID: { eq: userData.id } } }),
+        listAll(client, listEvents, 'listEvents')
+      ]);
       const enrichedAttendance = myAtt.map(a => { const eventInfo = allEvents.find(e => e.id === a.eventID); return { ...a, event: eventInfo }; });
       setAttendance(enrichedAttendance);
     } catch (err) { console.error(err); } finally { setLoading(false); }

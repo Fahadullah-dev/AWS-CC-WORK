@@ -3,6 +3,7 @@ import { generateClient } from 'aws-amplify/api';
 import { getCurrentUser } from 'aws-amplify/auth';
 import { listUsers } from '../graphql/queries';
 import html2canvas from 'html2canvas';
+import { listAll } from '../utils/listAll';
 
 const TIER_ICONS = {
   EXPLORER: '/icons/explorer.svg',
@@ -22,9 +23,7 @@ export default function Community() {
       try {
         const client = generateClient();
         const { userId } = await getCurrentUser();
-        const res = await client.graphql({ query: listUsers });
-        
-        const allUsers = res.data.listUsers.items || [];
+        const allUsers = await listAll(client, listUsers, 'listUsers');
         setUsers(allUsers.sort((a, b) => (b.xp || 0) - (a.xp || 0)));
         setMyProfile(allUsers.find(u => u.id === userId));
       } catch (err) { console.error(err); } finally { setLoading(false); }

@@ -6,15 +6,17 @@ import { listEvents, listAttendances } from '../graphql/queries';
 import { createEvent, deleteEvent, updateEvent, deleteUser as deleteDBUser, createAttendance } from '../graphql/mutations';
 import Passport from './Passport';
 import EpShell from '../components/EpShell';
+import { listAll } from '../utils/listAll';
 
 const CAPTAIN_EMAILS = ['34675845@student.murdoch.edu.au'];
 
 const CUSTOM_LIST_USERS = `
-  query ListUsers {
-    listUsers(limit: 1000) {
+  query ListUsers($limit: Int, $nextToken: String) {
+    listUsers(limit: $limit, nextToken: $nextToken) {
       items {
         id full_name email major intake member_id xp tier createdAt archives avatar_url xp_history
       }
+      nextToken
     }
   }
 `;
@@ -63,14 +65,14 @@ export default function Admin({ user }) {
     setLoading(true);
     try {
       const client = generateClient();
-      const [eventsRes, usersRes, attRes] = await Promise.all([
-        client.graphql({ query: listEvents }),
-        client.graphql({ query: CUSTOM_LIST_USERS }),
-        client.graphql({ query: listAttendances, variables: { limit: 10000 } })
+      const [allEvents, allUsers, allAttendances] = await Promise.all([
+        listAll(client, listEvents, 'listEvents'),
+        listAll(client, CUSTOM_LIST_USERS, 'listUsers'),
+        listAll(client, listAttendances, 'listAttendances')
       ]);
-      setEvents(eventsRes.data.listEvents.items || []);
-      setUsers(usersRes.data.listUsers.items || []);
-      setAttendances(attRes.data.listAttendances.items || []);
+      setEvents(allEvents);
+      setUsers(allUsers);
+      setAttendances(allAttendances);
     } catch (err) { console.error(err); }
     setLoading(false);
   }
