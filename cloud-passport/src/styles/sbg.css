@@ -161,6 +161,9 @@
   .sbg-hero--page .sbg-hero__stage { min-height: 260px; }
 }
 
+.sbg-hero__photo { margin: 0; align-self: center; }
+.sbg-hero__photo img { aspect-ratio: 4 / 3; }
+
 /* ---------- block stack animation ---------- */
 .sbg-blocks { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; }
 .sbg-blocks__floor { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(19, 26, 42, .07); }

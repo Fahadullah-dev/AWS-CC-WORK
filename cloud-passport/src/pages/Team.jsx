@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import BlockStack from '../components/sbg/BlockStack'
 import { Label, Tile, Arrow } from '../components/sbg/ui'
 import { useReveal } from '../hooks/useReveal'
 import { TEAM, BRAND } from '../data/site'
@@ -18,17 +17,9 @@ export default function Team() {
               Seven students who plan the events, run the workshops and keep the community moving at Murdoch University Dubai.
             </p>
           </div>
-          <div className="sbg-hero__stage">
-            <BlockStack count={7} maxSize={64} perRow={6} hint="" checkerEvery={0} icons={TEAM.map((m) => m.icon)} />
-          </div>
-        </div>
-      </section>
-
-      <section className="sbg-section">
-        <div className="sbg-wrap">
-          <figure className="sbg-groupshot sbg-reveal" style={{ margin: 0 }}>
-            <img src="/team-pictures/team.jpg" alt="The AWS SBG Murdoch Dubai team" />
-            <figcaption>AWS SBG at Murdoch University – Dubai Campus</figcaption>
+          <figure className="sbg-hero__photo sbg-groupshot">
+            <img src="/team-pictures/team.jpg" alt="The AWS SBG at Murdoch University – Dubai Campus team" />
+            <figcaption>The 2026 team</figcaption>
           </figure>
         </div>
       </section>
