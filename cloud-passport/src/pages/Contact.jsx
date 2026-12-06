@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Label, Tile, PaperCards } from '../components/sbg/ui'
 import { useReveal } from '../hooks/useReveal'
+import BuilderCenter from '../components/sbg/BuilderCenter'
 import { LINKS } from '../data/site'
 
 const CHANNELS = [
@@ -76,6 +77,8 @@ export default function Contact() {
           </div>
         </div>
       </section>
+
+      <BuilderCenter />
 
       <section className="sbg-section">
         <div className="sbg-wrap">

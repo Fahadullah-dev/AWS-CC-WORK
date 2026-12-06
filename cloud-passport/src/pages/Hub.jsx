@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import BlockStack from '../components/sbg/BlockStack'
 import { Label, Tile, Arrow, PaperCards } from '../components/sbg/ui'
 import { useReveal } from '../hooks/useReveal'
+import BuilderCenter from '../components/sbg/BuilderCenter'
 
 const PILLARS = [
   { name: 'Compute', aws: 'EC2 / Lambda', url: 'https://aws.amazon.com/ec2/', icon: 'nodes', color: 'orange' },
@@ -171,6 +172,8 @@ export default function Hub() {
           <p className="sbg-muted sbg-small sbg-reveal" style={{ marginTop: 20 }}>Prices are in USD. Tip: build projects while you study and it sticks much faster.</p>
         </div>
       </section>
+
+      <BuilderCenter />
 
       <section className="sbg-band">
         <div className="sbg-wrap">

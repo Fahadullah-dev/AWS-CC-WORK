@@ -6,6 +6,7 @@ export const LINKS = {
   instagram: 'https://www.instagram.com/murdochdubaislt/',
   whatsapp:  'https://chat.whatsapp.com/E0HRAiTukmBF8KTj68pr3H',
   email:     '34675845@student.murdoch.edu.au',
+  builderCenter: 'https://builder.aws.com?inviteId=2541afbc-20c8-4711-837b-fcc91d3babc9',
 }
 
 export const NAME = {

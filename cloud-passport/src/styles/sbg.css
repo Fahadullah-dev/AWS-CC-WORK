@@ -474,3 +474,24 @@ a.sbg-card:hover, .sbg .sbg-card:hover { transform: translateY(-4px); box-shadow
   .sbg-reveal { opacity: 1; transform: none; transition: none; }
   .sbg-btn, .sbg-card, .sbg-member, .sbg-member__photo img { transition: none; }
 }
+
+/* AWS Builder Center invite: copy + QR card */
+.sbg-bc {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center;
+  padding: clamp(28px, 5vw, 56px); border-radius: 32px; border: 1px solid var(--line);
+  background-color: var(--t-orange);
+  background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px); background-size: 22px 22px;
+}
+.sbg-bc__copy { display: flex; flex-direction: column; gap: 20px; }
+.sbg-bc__qr {
+  margin: 0; justify-self: center; width: min(260px, 100%); padding: 14px 14px 0; border-radius: 24px;
+  background: #fff; border: 1px solid #E6E0D6; box-shadow: var(--shadow-lg); transform: rotate(3deg);
+  transition: transform .25s ease;
+}
+.sbg-bc__qr:hover { transform: rotate(0deg) scale(1.02); }
+.sbg-bc__qr img { width: 100%; aspect-ratio: 1; border-radius: 12px; }
+.sbg-bc__qr figcaption {
+  display: flex; justify-content: space-between; align-items: center; padding: 12px 4px 14px;
+  font-family: var(--display); font-size: 13px; color: #131A2A;
+}
+@media (max-width: 800px) { .sbg-bc { grid-template-columns: 1fr; } .sbg-bc__qr { transform: none; width: min(220px, 80%); } }

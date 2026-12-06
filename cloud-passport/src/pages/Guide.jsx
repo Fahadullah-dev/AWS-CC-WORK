@@ -1,4 +1,5 @@
 import React from 'react';
+import { LINKS } from '../data/site';
 
 export default function Guide() {
   const tiers = [
@@ -24,10 +25,22 @@ export default function Guide() {
         </p>
       </div>
 
+      <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap', padding: '18px', marginBottom: '30px', borderRadius: '20px', border: '1px solid var(--line)', backgroundColor: 'var(--t-blue)' }}>
+        <a href={LINKS.builderCenter} target="_blank" rel="noreferrer" style={{ flexShrink: 0, padding: '8px', borderRadius: '16px', backgroundColor: '#FFFFFF', border: '1px solid #E6E0D6', boxShadow: 'var(--shadow)' }}>
+          <img src="/brand/builder-center-qr.png" alt="QR code for the AWS Builder Center invite link" style={{ display: 'block', width: '112px', height: '112px', borderRadius: '8px' }} />
+        </a>
+        <div style={{ flex: '1 1 220px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <span style={{ alignSelf: 'flex-start', fontFamily: 'var(--display)', fontSize: '11px', padding: '4px 10px', borderRadius: '999px', backgroundColor: 'var(--paper)', border: '1px solid var(--line)' }}>AWS Builder Center</span>
+          <h3 style={{ margin: 0, fontWeight: '400', fontSize: '17px' }}>Join the wider builder community</h3>
+          <p style={{ margin: 0, fontSize: '13px', lineHeight: '1.55', color: 'var(--muted)' }}>Read articles, ask questions and follow AWS topics with builders worldwide. Scan the code or sign up with our invite link, it's free.</p>
+          <a href={LINKS.builderCenter} target="_blank" rel="noreferrer" style={{ alignSelf: 'flex-start', padding: '11px 16px', borderRadius: '999px', backgroundColor: 'var(--ink)', color: 'var(--on-ink)', fontFamily: 'var(--display)', fontSize: '13px', textDecoration: 'none' }}>Join AWS Builder Center ↗</a>
+        </div>
+      </div>
+
       <h3 style={{ fontWeight: '700', fontSize: '15px', marginBottom: '15px', borderBottom: '1.5px dashed var(--line)', paddingBottom: '10px', textTransform: 'uppercase' }}>Trimester Classifications</h3>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
         {tiers.map((t, i) => (
-          <div key={i} style={{ border: '1px solid var(--ep-line)', display: 'flex', alignItems: 'stretch', backgroundColor: '#fdfdfd', boxShadow: 'var(--shadow)' }}>
+          <div key={i} style={{ border: '1px solid var(--ep-line)', display: 'flex', alignItems: 'stretch', backgroundColor: 'var(--paper)', boxShadow: 'var(--shadow)' }}>
             <div style={{ backgroundColor: 'var(--night)', padding: '15px', display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: '60px' }}>
               <img src={t.icon} alt={t.name} style={{ width: '40px', height: '40px', objectFit: 'contain' }} />
             </div>

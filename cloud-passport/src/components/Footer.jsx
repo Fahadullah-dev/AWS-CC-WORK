@@ -31,6 +31,7 @@ export default function Footer() {
             <li><a href={LINKS.meetup} target="_blank" rel="noreferrer">Meetup ↗</a></li>
             <li><a href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram ↗</a></li>
             <li><a href={LINKS.whatsapp} target="_blank" rel="noreferrer">WhatsApp ↗</a></li>
+            <li><a href={LINKS.builderCenter} target="_blank" rel="noreferrer">AWS Builder Center ↗</a></li>
             <li><a href={`mailto:${LINKS.email}`}>Email us</a></li>
           </ul>
         </div>
