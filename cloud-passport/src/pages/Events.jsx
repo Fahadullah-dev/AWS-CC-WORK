@@ -1,11 +1,12 @@
 import BlockStack from '../components/sbg/BlockStack'
-import { Label, Tile, Arrow, PaperCards } from '../components/sbg/ui'
+import { Label, Tile, Arrow } from '../components/sbg/ui'
 import { useReveal } from '../hooks/useReveal'
 import { LINKS, PAST_EVENTS, STATS } from '../data/site'
 
-const TICKETS = [
-  { ...PAST_EVENTS.find((e) => e.id === 'ctf'), short: 'Capture the Flag' },
+const SNAPS = [
   { ...PAST_EVENTS.find((e) => e.id === 'family-feud'), short: 'AWS Family Feud' },
+  { ...PAST_EVENTS.find((e) => e.id === 'ctf'), short: 'Capture the Flag' },
+  { ...PAST_EVENTS.find((e) => e.id === 'laptops-to-cloud'), short: 'Laptops to the Cloud' },
 ]
 
 export default function Events() {
@@ -26,20 +27,18 @@ export default function Events() {
               <a href={LINKS.meetupEvents} target="_blank" rel="noreferrer" className="sbg-btn sbg-btn--primary">Upcoming events on Meetup ↗</a>
             </div>
           </div>
-          <PaperCards
-            tint="orange"
-            label="Tickets from two of our past events"
-            cards={TICKETS.map((ev) => ({
-              pill: `${ev.day} ${ev.month} ${ev.year}`,
-              color: ev.color,
-              icon: ev.icon,
-              kicker: 'Past event · Admit one',
-              title: ev.short,
-              lineLabel: 'Where',
-              lineValue: ev.place.replace(', Murdoch University Dubai', ''),
-              foot: `${ev.attendees} builders came`,
-            }))}
-          />
+          <div className="sbg-hero__stage sbg-polaroids" aria-label="Photos from our past events">
+            {SNAPS.map((ev, i) => (
+              <figure key={ev.id} className={`sbg-polaroid sbg-polaroid--${i + 1}`}>
+                <img src={ev.photos[0]} alt={`${ev.short}, ${ev.day} ${ev.month} ${ev.year}`} />
+                <figcaption>
+                  <b>{ev.short}</b>
+                  <span style={{ background: `var(--t-${ev.color})` }}>{ev.day} {ev.month}</span>
+                </figcaption>
+              </figure>
+            ))}
+            <span className="sbg-polaroids__sticker">{PAST_EVENTS.length} events · {total} builders</span>
+          </div>
         </div>
       </section>
 
